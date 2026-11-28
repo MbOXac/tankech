@@ -1,10 +1,19 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Cairo } from "next/font/google";
 import "./globals.css";
 import PublicChrome from "@/components/PublicChrome";
+import { LanguageProvider } from "@/components/LanguageProvider";
 import { siteConfig } from "@/data/siteConfig";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+});
+
+const cairo = Cairo({
+  subsets: ["arabic", "latin"],
+  variable: "--font-cairo",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -54,9 +63,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="fr" className="scroll-smooth">
-      <body className={`${inter.className} bg-white text-gray-900 antialiased`}>
-        <PublicChrome>{children}</PublicChrome>
+    <html
+      lang="fr"
+      dir="ltr"
+      suppressHydrationWarning
+      className={`${inter.variable} ${cairo.variable} scroll-smooth`}
+    >
+      <body className="font-sans bg-white text-gray-900 antialiased">
+        <LanguageProvider>
+          <PublicChrome>{children}</PublicChrome>
+        </LanguageProvider>
       </body>
     </html>
   );

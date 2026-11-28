@@ -2,6 +2,11 @@ import { NextRequest, NextResponse } from "next/server";
 import { FieldValue } from "firebase-admin/firestore";
 import { getAdminDb, verifyAdminRequest } from "@/lib/firebaseAdmin";
 import { projectsData } from "@/data/projectsData";
+import {
+  normalizeProjectGallery,
+  sanitizeProjectImageUrl,
+  sanitizeSlug,
+} from "@/lib/projectSanitizers";
 import { revalidatePath } from "next/cache";
 
 export async function GET(request: NextRequest) {
@@ -39,6 +44,10 @@ export async function GET(request: NextRequest) {
         afterImage: String(data.afterImage ?? "/og-image.jpg"),
         beforeImage: data.beforeImage ? String(data.beforeImage) : "",
         featured: Boolean(data.featured),
+        surface: data.surface ? String(data.surface) : "",
+        duration: data.duration ? String(data.duration) : "",
+        year: data.year ? String(data.year) : "",
+        gallery: normalizeProjectGallery(data.gallery),
       };
     });
 
@@ -50,15 +59,6 @@ export async function GET(request: NextRequest) {
       { status: 500 }
     );
   }
-}
-
-function sanitizeImageUrl(raw: string | undefined, fallback: string): string {
-  const url = (raw ?? "").trim().slice(0, 500);
-  if (!url) return fallback;
-  if (url.includes("..")) return fallback;
-  if (url.startsWith("https://")) return url;
-  if (!url.startsWith("//") && /^\/[a-zA-Z0-9._/-]+$/.test(url)) return url;
-  return fallback;
 }
 
 export async function POST(request: NextRequest) {
@@ -89,6 +89,10 @@ export async function POST(request: NextRequest) {
       afterImage?: string;
       beforeImage?: string;
       featured?: boolean;
+      surface?: string;
+      duration?: string;
+      year?: string;
+      gallery?: unknown;
     };
 
     if (body.seedDefaults) {
@@ -104,21 +108,34 @@ export async function POST(request: NextRequest) {
           afterImage: project.afterImage,
           beforeImage: project.beforeImage ?? "",
           featured: project.featured,
+          surface: project.surface ?? "",
+          duration: project.duration ?? "",
+          year: project.year ?? "",
+          gallery: normalizeProjectGallery(project.gallery),
           createdAt: FieldValue.serverTimestamp(),
         });
       }
       await batch.commit();
       revalidatePath("/");
+      revalidatePath("/services");
+      for (const project of projectsData) {
+        revalidatePath(`/projets/${project.id}`);
+        revalidatePath(`/services/${project.categorySlug}`);
+      }
       return NextResponse.json({ ok: true, seeded: projectsData.length });
     }
 
-    const title = (body.title ?? "").trim().slice(0, 120);
-    const category = (body.category ?? "").trim().slice(0, 80);
-    const categorySlug = (body.categorySlug ?? "").trim().slice(0, 80);
-    const location = (body.location ?? "").trim().slice(0, 120);
-    const description = (body.description ?? "").trim().slice(0, 1000);
-    const afterImage = sanitizeImageUrl(body.afterImage, "/og-image.jpg");
-    const beforeImage = sanitizeImageUrl(body.beforeImage, "");
+    const title = (body.title ?? "").trim().slice(0, 150);
+    const category = (body.category ?? "").trim().slice(0, 100);
+    const categorySlug = sanitizeSlug(body.categorySlug, "renovation");
+    const location = (body.location ?? "").trim().slice(0, 150);
+    const description = (body.description ?? "").trim().slice(0, 2000);
+    const afterImage = sanitizeProjectImageUrl(body.afterImage, "/og-image.jpg");
+    const beforeImage = sanitizeProjectImageUrl(body.beforeImage, "");
+    const surface = (body.surface ?? "").trim().slice(0, 60);
+    const duration = (body.duration ?? "").trim().slice(0, 60);
+    const year = (body.year ?? "").trim().slice(0, 20);
+    const gallery = normalizeProjectGallery(body.gallery);
 
     if (!title || !category || !location) {
       return NextResponse.json(
@@ -130,16 +147,22 @@ export async function POST(request: NextRequest) {
     const ref = await db.collection("projects").add({
       title,
       category,
-      categorySlug: categorySlug || "renovation",
+      categorySlug,
       location,
       description,
       afterImage: afterImage || "/og-image.jpg",
       beforeImage,
       featured: Boolean(body.featured),
+      surface,
+      duration,
+      year,
+      gallery,
       createdAt: FieldValue.serverTimestamp(),
     });
 
     revalidatePath("/");
+    revalidatePath(`/projets/${ref.id}`);
+    revalidatePath(`/services/${categorySlug}`);
     return NextResponse.json({ ok: true, id: ref.id }, { status: 201 });
   } catch (err) {
     console.error("[POST /api/admin/projects]", err);

@@ -44,6 +44,12 @@ rules_version = '2';
 //      - afterImage:   string (required, 1..1000 chars, https:// URL or safe /path)
 //      - beforeImage:  string (optional, empty or valid image URL, <= 1000 chars)
 //      - featured:     bool (required)
+//      - surface:      string (optional, 0..60 chars)
+//      - duration:     string (optional, 0..60 chars)
+//      - year:         string (optional, 0..20 chars)
+//      - gallery:      list<map> (optional, <= 30 items, each {id: string(1..80),
+//                      url: validImageUrl, caption: string(0..200),
+//                      stage: string(0..60), date: string(0..30)})
 //      - createdAt:    timestamp (required, immutable)
 //
 // 3. Collection: testimonials
@@ -352,6 +358,46 @@ service cloud.firestore {
         isValidChantierPhotoChunk10(list, 20);
     }
 
+    // Deep array inspection for projects.gallery (optional, max 30 progress photo maps:
+    // {id, url, caption, stage, date})
+    function isValidProjectPhoto(photo) {
+      return photo is map &&
+        photo.keys().hasAll(['id', 'url', 'caption', 'stage', 'date']) &&
+        photo.keys().hasOnly(['id', 'url', 'caption', 'stage', 'date']) &&
+        isValidString(photo.id, 1, 80) &&
+        isValidImageUrl(photo.url) &&
+        isValidString(photo.caption, 0, 200) &&
+        isValidString(photo.stage, 0, 60) &&
+        isValidString(photo.date, 0, 30);
+    }
+
+    function isValidProjectPhotoItem(list, idx) {
+      return idx >= list.size() || isValidProjectPhoto(list[idx]);
+    }
+
+    function isValidProjectPhotoChunk10(list, start) {
+      return start >= list.size() || (
+        isValidProjectPhotoItem(list, start) &&
+        isValidProjectPhotoItem(list, start + 1) &&
+        isValidProjectPhotoItem(list, start + 2) &&
+        isValidProjectPhotoItem(list, start + 3) &&
+        isValidProjectPhotoItem(list, start + 4) &&
+        isValidProjectPhotoItem(list, start + 5) &&
+        isValidProjectPhotoItem(list, start + 6) &&
+        isValidProjectPhotoItem(list, start + 7) &&
+        isValidProjectPhotoItem(list, start + 8) &&
+        isValidProjectPhotoItem(list, start + 9)
+      );
+    }
+
+    function isValidProjectPhotoList(list) {
+      return list is list &&
+        list.size() <= 30 &&
+        isValidProjectPhotoChunk10(list, 0) &&
+        isValidProjectPhotoChunk10(list, 10) &&
+        isValidProjectPhotoChunk10(list, 20);
+    }
+
     // Deep array inspection for services.services (max 30 sub-service maps: {id, name, description})
     function isValidSubServiceItem(list, idx) {
       return idx >= list.size() || (
@@ -421,7 +467,8 @@ service cloud.firestore {
       ];
       let allowedFields = [
         'title', 'category', 'categorySlug', 'location',
-        'description', 'afterImage', 'beforeImage', 'featured', 'createdAt'
+        'description', 'afterImage', 'beforeImage', 'featured',
+        'surface', 'duration', 'year', 'gallery', 'createdAt'
       ];
       return hasRequiredFields(requiredFields) &&
         hasOnlyAllowedFields(allowedFields) &&
@@ -433,6 +480,10 @@ service cloud.firestore {
         isValidImageUrl(data.afterImage) &&
         isValidOptionalImageUrl(data, 'beforeImage') &&
         data.featured is bool &&
+        (!('surface' in data) || isValidString(data.surface, 0, 60)) &&
+        (!('duration' in data) || isValidString(data.duration, 0, 60)) &&
+        (!('year' in data) || isValidString(data.year, 0, 20)) &&
+        (!('gallery' in data) || isValidProjectPhotoList(data.gallery)) &&
         data.createdAt is timestamp;
     }
 

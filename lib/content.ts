@@ -1,7 +1,47 @@
-import { projectsData, type Project } from "@/data/projectsData";
+import {
+  projectsData,
+  type Project,
+  type ProjectPhoto,
+} from "@/data/projectsData";
 import { testimonialsData, type Testimonial } from "@/data/testimonialsData";
 import { servicesData, type ServiceCategory } from "@/data/servicesData";
 import { getAdminDb } from "@/lib/firebaseAdmin";
+
+function mapProjectGallery(raw: unknown): ProjectPhoto[] {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .filter(
+      (item): item is Record<string, unknown> =>
+        Boolean(item && typeof item === "object")
+    )
+    .map((item, idx) => ({
+      id: String(item.id || `photo-${idx}`),
+      url: String(item.url || ""),
+      stage: String(item.stage || "Avancement"),
+      caption: String(item.caption || ""),
+      date: String(item.date || ""),
+    }))
+    .filter((item) => item.url.length > 0);
+}
+
+function mapProjectDoc(id: string, data: Record<string, unknown>): Project {
+  const gallery = mapProjectGallery(data.gallery);
+  return {
+    id,
+    title: String(data.title ?? ""),
+    category: String(data.category ?? ""),
+    categorySlug: String(data.categorySlug ?? ""),
+    location: String(data.location ?? ""),
+    description: String(data.description ?? ""),
+    afterImage: String(data.afterImage ?? "/og-image.jpg"),
+    beforeImage: data.beforeImage ? String(data.beforeImage) : undefined,
+    featured: Boolean(data.featured),
+    surface: data.surface ? String(data.surface) : undefined,
+    duration: data.duration ? String(data.duration) : undefined,
+    year: data.year ? String(data.year) : undefined,
+    gallery: gallery.length > 0 ? gallery : undefined,
+  };
+}
 
 export async function getPublicProjects(): Promise<Project[]> {
   const db = getAdminDb();
@@ -15,23 +55,36 @@ export async function getPublicProjects(): Promise<Project[]> {
 
     if (snap.empty) return projectsData;
 
-    return snap.docs.map((doc) => {
-      const data = doc.data();
-      return {
-        id: doc.id,
-        title: String(data.title ?? ""),
-        category: String(data.category ?? ""),
-        categorySlug: String(data.categorySlug ?? ""),
-        location: String(data.location ?? ""),
-        description: String(data.description ?? ""),
-        afterImage: String(data.afterImage ?? "/og-image.jpg"),
-        beforeImage: data.beforeImage ? String(data.beforeImage) : undefined,
-        featured: Boolean(data.featured),
-      };
-    });
+    return snap.docs.map((doc) =>
+      mapProjectDoc(doc.id, doc.data() as Record<string, unknown>)
+    );
   } catch {
     return projectsData;
   }
+}
+
+export async function getPublicProjectById(
+  id: string
+): Promise<Project | null> {
+  const cleanId = id.trim();
+  if (!cleanId) return null;
+
+  const db = getAdminDb();
+  if (db) {
+    try {
+      const doc = await db.collection("projects").doc(cleanId).get();
+      if (doc.exists) {
+        return mapProjectDoc(
+          doc.id,
+          (doc.data() ?? {}) as Record<string, unknown>
+        );
+      }
+    } catch {
+      // Fall through to default dataset
+    }
+  }
+
+  return projectsData.find((p) => p.id === cleanId) ?? null;
 }
 
 export async function getPublicTestimonials(): Promise<Testimonial[]> {

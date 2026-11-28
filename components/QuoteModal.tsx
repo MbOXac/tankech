@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { ServiceCategory } from "@/data/servicesData";
 import { siteConfig, whatsappLink } from "@/data/siteConfig";
+import { useLanguage } from "@/components/LanguageProvider";
 import {
   X,
   Check,
@@ -25,6 +26,7 @@ interface SubmitResult {
 }
 
 export default function QuoteModal({ category, onClose }: Props) {
+  const { t } = useLanguage();
   const [selectedServices, setSelectedServices] = useState<string[]>(
     category?.services.map((s) => s.id) ?? []
   );
@@ -34,7 +36,7 @@ export default function QuoteModal({ category, onClose }: Props) {
     email: "",
     city: "",
     message: "",
-    website: "", // honeypot
+    website: "",
   });
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -102,10 +104,7 @@ Je souhaite demander un devis pour :
       };
 
       if (!res.ok || !data.ok) {
-        setError(
-          data.error ||
-            "Une erreur est survenue. Vous pouvez nous contacter via WhatsApp."
-        );
+        setError(data.error || t.contactForm.genericError);
         setSubmitting(false);
         return;
       }
@@ -120,9 +119,7 @@ Je souhaite demander un devis pour :
         emailSent: Boolean(data.emailSent),
       });
     } catch {
-      setError(
-        "Impossible de joindre le serveur. Veuillez réessayer ou utiliser WhatsApp."
-      );
+      setError(t.contactForm.networkError);
     } finally {
       setSubmitting(false);
     }
@@ -150,16 +147,14 @@ Je souhaite demander un devis pour :
               id="quote-modal-title"
               className="text-lg font-bold text-gray-900"
             >
-              Devis — {category?.title}
+              {t.quoteModal.titlePrefix} {category?.title}
             </h3>
-            <p className="text-sm text-gray-400">
-              Sélectionnez les services et remplissez vos coordonnées
-            </p>
+            <p className="text-sm text-gray-400">{t.quoteModal.subtitle}</p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Fermer"
+            aria-label={t.common.close}
             className="rounded-lg p-2 text-gray-400 hover:bg-gray-100 hover:text-gray-600 transition"
           >
             <X className="h-5 w-5" />
@@ -173,13 +168,13 @@ Je souhaite demander un devis pour :
             </div>
             <h4 className="text-xl font-bold text-gray-900">
               {result.savedToDb || result.emailSent
-                ? "Demande envoyée !"
-                : "Demande prête sur WhatsApp !"}
+                ? t.contactForm.successDeliveredTitle
+                : t.contactForm.successWhatsappTitle}
             </h4>
             <p className="mt-2 text-gray-500">
               {result.savedToDb || result.emailSent
-                ? "Votre demande de devis a bien été enregistrée. Nous vous recontactons sous 24h."
-                : "WhatsApp s'est ouvert avec votre message pré-rempli. Envoyez-le pour recevoir votre devis sous 24h."}
+                ? t.contactForm.successDeliveredDesc
+                : t.contactForm.successWhatsappDesc}
             </p>
             <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
               <a
@@ -190,15 +185,15 @@ Je souhaite demander un devis pour :
               >
                 <MessageCircle className="h-4 w-4" />{" "}
                 {result.savedToDb || result.emailSent
-                  ? "Suivre sur WhatsApp"
-                  : "Ouvrir WhatsApp"}
+                  ? t.contactForm.followOnWhatsapp
+                  : t.contactForm.openWhatsapp}
               </a>
               <button
                 type="button"
                 onClick={onClose}
                 className="rounded-xl bg-gray-900 px-6 py-3 text-sm font-bold text-white hover:bg-gray-800 transition"
               >
-                Fermer
+                {t.common.close}
               </button>
             </div>
           </div>
@@ -228,7 +223,7 @@ Je souhaite demander un devis pour :
             {/* Select services */}
             <div>
               <p className="block text-sm font-semibold text-gray-700 mb-3">
-                Services souhaités
+                {t.quoteModal.desiredServices}
               </p>
               <div className="grid grid-cols-2 gap-2">
                 {category?.services.map((s) => (
@@ -237,7 +232,7 @@ Je souhaite demander un devis pour :
                     type="button"
                     aria-pressed={selectedServices.includes(s.id)}
                     onClick={() => toggleService(s.id)}
-                    className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-left text-sm font-medium transition ${
+                    className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-start text-sm font-medium transition ${
                       selectedServices.includes(s.id)
                         ? "border-yellow-400 bg-yellow-50 text-yellow-800"
                         : "border-gray-200 text-gray-600 hover:bg-gray-50"
@@ -259,13 +254,13 @@ Je souhaite demander un devis pour :
             {/* Contact info */}
             <div className="space-y-3">
               <p className="block text-sm font-semibold text-gray-700">
-                Vos coordonnées
+                {t.quoteModal.yourDetails}
               </p>
               <input
                 required
                 type="text"
-                aria-label="Nom complet"
-                placeholder="Nom complet *"
+                aria-label={t.contactForm.fullName}
+                placeholder={t.contactForm.fullName}
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
                 className="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm focus:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-100"
@@ -273,31 +268,31 @@ Je souhaite demander un devis pour :
               <input
                 required
                 type="tel"
-                aria-label="Téléphone"
-                placeholder="Téléphone *"
+                aria-label={t.contactForm.phone}
+                placeholder={t.contactForm.phone}
                 value={form.phone}
                 onChange={(e) => setForm({ ...form, phone: e.target.value })}
                 className="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm focus:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-100"
               />
               <input
                 type="email"
-                aria-label="Email"
-                placeholder="Email (optionnel)"
+                aria-label={t.contactForm.emailOptional}
+                placeholder={t.contactForm.emailOptional}
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
                 className="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm focus:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-100"
               />
               <input
                 type="text"
-                aria-label="Ville"
-                placeholder="Ville"
+                aria-label={t.contactForm.city}
+                placeholder={t.contactForm.city}
                 value={form.city}
                 onChange={(e) => setForm({ ...form, city: e.target.value })}
                 className="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm focus:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-100"
               />
               <textarea
-                aria-label="Description du projet"
-                placeholder="Décrivez votre projet…"
+                aria-label={t.contactForm.describeProject}
+                placeholder={t.contactForm.describeProject}
                 rows={3}
                 value={form.message}
                 onChange={(e) => setForm({ ...form, message: e.target.value })}
@@ -313,19 +308,21 @@ Je souhaite demander un devis pour :
             >
               {submitting ? (
                 <>
-                  <Loader2 className="h-5 w-5 animate-spin" /> Envoi en cours…
+                  <Loader2 className="h-5 w-5 animate-spin" />{" "}
+                  {t.contactForm.sending}
                 </>
               ) : (
                 <>
-                  <Send className="h-5 w-5" /> Envoyer la Demande de Devis
+                  <Send className="h-5 w-5" /> {t.quoteModal.submitBtn}
                 </>
               )}
             </button>
 
             <p className="text-center text-xs text-gray-400">
-              Ou appelez directement{" "}
+              {t.quoteModal.orCallDirectly}{" "}
               <a
                 href={`tel:${siteConfig.phoneRaw}`}
+                dir="ltr"
                 className="font-semibold text-gray-600 hover:text-yellow-600"
               >
                 <Phone className="inline h-3 w-3" /> {siteConfig.phone}

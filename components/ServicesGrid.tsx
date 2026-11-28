@@ -3,6 +3,8 @@
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import { servicesData, ServiceCategory } from "@/data/servicesData";
+import { useLanguage } from "@/components/LanguageProvider";
+import { localizeServices } from "@/lib/i18nContent";
 import QuoteModal from "./QuoteModal";
 import ScrollReveal from "./ScrollReveal";
 import FallbackImage from "./FallbackImage";
@@ -51,13 +53,19 @@ export default function ServicesGrid({
   services = servicesData,
   hideHeader = false,
 }: ServicesGridProps) {
+  const { locale, t } = useLanguage();
   const [search, setSearch] = useState("");
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] =
     useState<ServiceCategory | null>(null);
 
+  const localizedServices = useMemo(
+    () => localizeServices(services, locale),
+    [services, locale]
+  );
+
   const filtered = useMemo(() => {
-    let data = services;
+    let data = localizedServices;
     if (search.trim()) {
       const q = search.toLowerCase();
       data = data
@@ -73,7 +81,7 @@ export default function ServicesGrid({
         .filter((cat) => cat.services.length > 0);
     }
     return data;
-  }, [search, services]);
+  }, [search, localizedServices]);
 
   const openModal = (cat: ServiceCategory) => {
     setSelectedCategory(cat);
@@ -88,15 +96,16 @@ export default function ServicesGrid({
           <ScrollReveal>
             <div className="text-center mb-12">
               <span className="inline-block rounded-full bg-yellow-100 px-4 py-1.5 text-sm font-semibold text-yellow-800 mb-4">
-                Nos Services
+                {t.servicesGrid.badge}
               </span>
               <h2 className="text-3xl md:text-5xl font-black text-gray-900">
-                Des solutions complètes <br className="hidden md:block" />
-                <span className="text-yellow-500">pour chaque projet</span>
+                {t.servicesGrid.titlePart1} <br className="hidden md:block" />
+                <span className="text-yellow-500">
+                  {t.servicesGrid.titleHighlight}
+                </span>
               </h2>
               <p className="mt-4 text-gray-500 max-w-2xl mx-auto">
-                De la construction neuve au petit bricolage, TANKECH couvre tous
-                vos besoins avec des artisans qualifiés et des garanties solides.
+                {t.servicesGrid.subtitle}
               </p>
             </div>
           </ScrollReveal>
@@ -105,13 +114,13 @@ export default function ServicesGrid({
         {/* Search bar */}
         <ScrollReveal delay={100}>
           <div className="relative max-w-lg mx-auto mb-8">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
+            <Search className="absolute start-4 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
             <input
               type="text"
-              placeholder="Rechercher un service… (ex: époxy, tadelakt, piscine, fuite)"
+              placeholder={t.servicesGrid.searchPlaceholder}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full rounded-xl border border-gray-200 bg-white py-3 pl-12 pr-4 text-sm shadow-sm transition focus:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-100"
+              className="w-full rounded-xl border border-gray-200 bg-white py-3 ps-12 pe-4 text-sm shadow-sm transition focus:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-100"
             />
           </div>
         </ScrollReveal>
@@ -123,9 +132,9 @@ export default function ServicesGrid({
               href="/services"
               className="rounded-full px-5 py-2 text-sm font-semibold transition-all bg-[#0B1F44] text-white shadow-md hover:bg-gray-900"
             >
-              Tous
+              {t.common.all}
             </Link>
-            {services.map((cat) => (
+            {localizedServices.map((cat) => (
               <Link
                 key={cat.slug}
                 href={`/services/${cat.slug}`}
@@ -146,7 +155,7 @@ export default function ServicesGrid({
             return (
               <ScrollReveal key={cat.slug} delay={i * 100} direction="up">
                 <div className="group relative flex flex-col overflow-hidden rounded-2xl bg-white border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300">
-                  {/* Cover image (clickable to dedicated service page) */}
+                  {/* Cover image */}
                   <Link
                     href={`/services/${cat.slug}`}
                     className="relative isolate block h-48 overflow-hidden bg-gradient-to-br from-gray-800 to-gray-600"
@@ -178,7 +187,7 @@ export default function ServicesGrid({
                     </div>
 
                     {/* Icon overlay */}
-                    <div className="absolute bottom-3 right-3 z-10 flex h-12 w-12 items-center justify-center rounded-xl bg-white/20 backdrop-blur-sm text-white">
+                    <div className="absolute bottom-3 end-3 z-10 flex h-12 w-12 items-center justify-center rounded-xl bg-white/20 backdrop-blur-sm text-white">
                       <Icon className="h-6 w-6" />
                     </div>
                   </Link>
@@ -221,14 +230,14 @@ export default function ServicesGrid({
                         onClick={() => openModal(cat)}
                         className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-gray-900 px-4 py-3 text-sm font-bold text-white transition hover:bg-yellow-500 hover:text-gray-900 active:scale-95"
                       >
-                        Devis Gratuit
-                        <ArrowRight className="h-4 w-4" />
+                        {t.servicesGrid.freeQuoteBtn}
+                        <ArrowRight className="h-4 w-4 rtl:rotate-180" />
                       </button>
                       <Link
                         href={`/services/${cat.slug}`}
                         className="inline-flex items-center justify-center rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm font-bold text-gray-700 transition hover:border-yellow-400 hover:bg-yellow-50 hover:text-gray-900"
                       >
-                        Détails
+                        {t.servicesGrid.detailsBtn}
                       </Link>
                     </div>
                   </div>
@@ -242,8 +251,8 @@ export default function ServicesGrid({
         {filtered.length === 0 && (
           <div className="py-16 text-center text-gray-400">
             <Search className="mx-auto h-12 w-12 mb-4" />
-            <p className="text-lg font-medium">Aucun service trouvé</p>
-            <p className="text-sm">Essayez un autre mot-clé ou catégorie.</p>
+            <p className="text-lg font-medium">{t.servicesGrid.noResultsTitle}</p>
+            <p className="text-sm">{t.servicesGrid.noResultsSubtitle}</p>
           </div>
         )}
       </div>

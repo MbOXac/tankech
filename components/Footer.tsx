@@ -4,6 +4,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { siteConfig, whatsappLink } from "@/data/siteConfig";
 import { servicesData } from "@/data/servicesData";
+import { useLanguage } from "@/components/LanguageProvider";
+import { localizeServices } from "@/lib/i18nContent";
 import BrochureButton from "@/components/BrochureButton";
 import {
   Phone,
@@ -13,7 +15,6 @@ import {
   ArrowUp,
 } from "lucide-react";
 
-// Inline SVGs for social icons (lucide-react removed branded icons)
 function InstagramIcon({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -43,6 +44,9 @@ function LinkedinIcon({ className }: { className?: string }) {
 }
 
 export default function Footer() {
+  const { locale, t } = useLanguage();
+  const localizedServices = localizeServices(servicesData, locale);
+
   const scrollToTop = () =>
     window.scrollTo({ top: 0, behavior: "smooth" });
 
@@ -50,21 +54,19 @@ export default function Footer() {
     <footer className="bg-gray-950 text-white">
       {/* CTA banner */}
       <div className="border-b border-white/10">
-        <div className="mx-auto flex max-w-7xl flex-col items-center gap-6 px-4 py-12 text-center md:flex-row md:justify-between md:text-left">
+        <div className="mx-auto flex max-w-7xl flex-col items-center gap-6 px-4 py-12 text-center md:flex-row md:justify-between md:text-start">
           <div>
             <h3 className="text-2xl md:text-3xl font-black">
-              Prêt à construire votre projet ?
+              {t.footer.ctaTitle}
             </h3>
-            <p className="mt-2 text-white/60">
-              Demandez un devis gratuit — réponse sous 24h.
-            </p>
+            <p className="mt-2 text-white/60">{t.footer.ctaSubtitle}</p>
           </div>
           <div className="flex flex-col sm:flex-row gap-3">
             <Link
               href="/contact"
               className="rounded-xl bg-yellow-500 px-8 py-3 text-base font-bold text-gray-900 shadow transition hover:bg-yellow-400 hover:shadow-lg active:scale-95"
             >
-              Demander un Devis
+              {t.common.requestQuote}
             </Link>
             <a
               href={whatsappLink()}
@@ -72,7 +74,7 @@ export default function Footer() {
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-8 py-3 text-base font-bold text-white shadow transition hover:bg-green-600"
             >
-              <MessageCircle className="h-5 w-5" /> WhatsApp
+              <MessageCircle className="h-5 w-5" /> {t.common.whatsapp}
             </a>
           </div>
         </div>
@@ -89,14 +91,14 @@ export default function Footer() {
             >
               <Image
                 src={siteConfig.logo}
-                alt={`${siteConfig.name} — ${siteConfig.tagline}`}
+                alt={`${siteConfig.name} — ${t.common.tagline}`}
                 width={96}
                 height={82}
                 className="h-12 w-auto object-contain"
               />
             </Link>
             <p className="mt-4 text-sm text-white/50 leading-relaxed">
-              {siteConfig.description}
+              {t.common.companyDesc}
             </p>
             {/* Social */}
             <div className="mt-6 flex gap-3">
@@ -139,10 +141,10 @@ export default function Footer() {
           {/* Services */}
           <div>
             <h5 className="text-sm font-bold uppercase tracking-wider text-white/80 mb-4">
-              Services
+              {t.footer.servicesHeading}
             </h5>
             <ul className="space-y-2.5">
-              {servicesData.map((s) => (
+              {localizedServices.map((s) => (
                 <li key={s.slug}>
                   <Link
                     href={`/services/${s.slug}`}
@@ -158,32 +160,32 @@ export default function Footer() {
           {/* Quick Links */}
           <div>
             <h5 className="text-sm font-bold uppercase tracking-wider text-white/80 mb-4">
-              Liens Rapides
+              {t.footer.quickLinksHeading}
             </h5>
             <ul className="space-y-2.5">
               <li>
                 <Link href="/" className="text-sm text-white/50 hover:text-yellow-400 transition">
-                  Accueil
+                  {t.nav.home}
                 </Link>
               </li>
               <li>
                 <Link href="/services" className="text-sm text-white/50 hover:text-yellow-400 transition">
-                  Nos Services
+                  {t.footer.ourServices}
                 </Link>
               </li>
               <li>
                 <Link href="/about" className="text-sm text-white/50 hover:text-yellow-400 transition">
-                  À Propos
+                  {t.nav.about}
                 </Link>
               </li>
               <li>
                 <Link href="/contact" className="text-sm text-white/50 hover:text-yellow-400 transition">
-                  Contact & Devis
+                  {t.footer.contactQuote}
                 </Link>
               </li>
               <li>
                 <Link href="/#simulateur" className="text-sm text-white/50 hover:text-yellow-400 transition">
-                  Simulateur de Budget
+                  {t.footer.budgetSimulator}
                 </Link>
               </li>
               <li>
@@ -195,16 +197,17 @@ export default function Footer() {
           {/* Contact */}
           <div>
             <h5 className="text-sm font-bold uppercase tracking-wider text-white/80 mb-4">
-              Contact
+              {t.footer.contactHeading}
             </h5>
             <ul className="space-y-3">
               <li className="flex items-start gap-3 text-sm text-white/50">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-yellow-500" />
-                {siteConfig.address}
+                {t.common.address}
               </li>
               <li>
                 <a
                   href={`tel:${siteConfig.phoneRaw}`}
+                  dir="ltr"
                   className="flex items-center gap-3 text-sm text-white/50 hover:text-yellow-400 transition"
                 >
                   <Phone className="h-4 w-4 shrink-0 text-yellow-500" />
@@ -229,16 +232,17 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-6 sm:flex-row">
           <p className="text-xs text-white/30">
-            © {new Date().getFullYear()} TANKECH. Tous droits réservés.
+            © {new Date().getFullYear()} TANKECH. {t.footer.rightsReserved}
             {siteConfig.rc && ` ${siteConfig.rc}`}
             {siteConfig.rc && siteConfig.ice && " —"}
             {siteConfig.ice && ` ICE : ${siteConfig.ice}`}
           </p>
           <button
+            type="button"
             onClick={scrollToTop}
             className="flex items-center gap-1 text-xs text-white/30 hover:text-yellow-400 transition"
           >
-            <ArrowUp className="h-3.5 w-3.5" /> Retour en haut
+            <ArrowUp className="h-3.5 w-3.5" /> {t.footer.backToTop}
           </button>
         </div>
       </div>

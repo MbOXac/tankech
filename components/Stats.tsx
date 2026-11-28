@@ -1,14 +1,8 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
+import { useLanguage } from "@/components/LanguageProvider";
 import ScrollReveal from "./ScrollReveal";
-
-const stats = [
-  { value: 150, suffix: "+", label: "Projets Réalisés" },
-  { value: 10, suffix: "+", label: "Ans d'Expérience" },
-  { value: 98, suffix: "%", label: "Clients Satisfaits" },
-  { value: 24, suffix: "/7", label: "Disponibilité Urgence" },
-];
 
 function AnimatedNumber({ target, suffix }: { target: number; suffix: string }) {
   const [count, setCount] = useState(0);
@@ -51,7 +45,7 @@ function AnimatedNumber({ target, suffix }: { target: number; suffix: string }) 
   }, [target]);
 
   return (
-    <span ref={ref} className="tabular-nums">
+    <span ref={ref} dir="ltr" className="tabular-nums inline-block">
       {count}
       {suffix}
     </span>
@@ -59,12 +53,14 @@ function AnimatedNumber({ target, suffix }: { target: number; suffix: string }) 
 }
 
 export default function Stats() {
+  const { t } = useLanguage();
+
   return (
     <section className="py-16 md:py-20 bg-yellow-500">
       <div className="mx-auto max-w-7xl px-4">
         <ScrollReveal>
           <div className="grid grid-cols-2 gap-8 md:grid-cols-4 text-center">
-            {stats.map((s) => (
+            {t.stats.items.map((s) => (
               <div key={s.label}>
                 <p className="text-4xl md:text-6xl font-black text-gray-900">
                   <AnimatedNumber target={s.value} suffix={s.suffix} />

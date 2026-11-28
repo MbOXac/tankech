@@ -5,21 +5,29 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { siteConfig, whatsappLink } from "@/data/siteConfig";
+import { useLanguage } from "@/components/LanguageProvider";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { Menu, X, Phone, MessageCircle } from "lucide-react";
-
-const navLinks = [
-  { href: "/", label: "Accueil" },
-  { href: "/services", label: "Services" },
-  { href: "/about", label: "À Propos" },
-  { href: "/contact", label: "Contact" },
-];
 
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
+  const { t } = useLanguage();
+
+  const navLinks = [
+    { href: "/", label: t.nav.home },
+    { href: "/services", label: t.nav.services },
+    { href: "/about", label: t.nav.about },
+    { href: "/contact", label: t.nav.contact },
+  ];
+
   const isLightHero = Boolean(
-    pathname && (pathname === "/services" || pathname.startsWith("/services/"))
+    pathname &&
+      (pathname === "/services" ||
+        pathname.startsWith("/services/") ||
+        pathname === "/projets" ||
+        pathname.startsWith("/projets/"))
   );
   const solidNav = scrolled || isLightHero;
 
@@ -47,11 +55,12 @@ export default function Header() {
           <div className="flex items-center gap-4">
             {siteConfig.emergencyAvailable && (
               <span className="flex items-center gap-1 rounded bg-red-600 px-2 py-0.5 font-semibold uppercase tracking-wide">
-                🔴 {siteConfig.emergencyLabel}
+                🔴 {t.common.emergencyLabel}
               </span>
             )}
             <a
               href={`tel:${siteConfig.phoneRaw}`}
+              dir="ltr"
               className="flex items-center gap-1 hover:text-yellow-400 transition"
             >
               <Phone className="h-3 w-3" /> {siteConfig.phone}
@@ -63,7 +72,7 @@ export default function Header() {
             rel="noopener noreferrer"
             className="flex items-center gap-1 hover:text-green-400 transition"
           >
-            <MessageCircle className="h-3 w-3" /> WhatsApp
+            <MessageCircle className="h-3 w-3" /> {t.common.whatsapp}
           </a>
         </div>
       </div>
@@ -81,7 +90,7 @@ export default function Header() {
           >
             <Image
               src={siteConfig.logo}
-              alt={`${siteConfig.name} — ${siteConfig.tagline}`}
+              alt={`${siteConfig.name} — ${t.common.tagline}`}
               width={64}
               height={55}
               preload
@@ -93,12 +102,12 @@ export default function Header() {
               solidNav ? "text-gray-500" : "text-white/80"
             }`}
           >
-            {siteConfig.tagline}
+            {t.common.tagline}
           </span>
         </Link>
 
-        {/* Desktop links */}
-        <div className="hidden md:flex items-center gap-8">
+        {/* Desktop links + language switcher */}
+        <div className="hidden md:flex items-center gap-6 lg:gap-7">
           {navLinks.map((link) => (
             <Link
               key={link.href}
@@ -110,24 +119,31 @@ export default function Header() {
               {link.label}
             </Link>
           ))}
+
+          <LanguageSwitcher inverted={!solidNav} />
+
           <Link
             href="/contact"
             className="rounded-lg bg-yellow-500 px-5 py-2.5 text-sm font-bold text-gray-900 shadow transition hover:bg-yellow-400 hover:shadow-lg active:scale-95"
           >
-            Demander un Devis
+            {t.common.requestQuote}
           </Link>
         </div>
 
-        {/* Mobile toggle */}
-        <button
-          onClick={() => setOpen(!open)}
-          className={`md:hidden p-2 transition-colors ${
-            solidNav ? "text-gray-900" : "text-white"
-          }`}
-          aria-label="Menu"
-        >
-          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-        </button>
+        {/* Mobile controls */}
+        <div className="flex md:hidden items-center gap-2">
+          <LanguageSwitcher inverted={!solidNav} />
+          <button
+            type="button"
+            onClick={() => setOpen(!open)}
+            className={`p-2 transition-colors ${
+              solidNav ? "text-gray-900" : "text-white"
+            }`}
+            aria-label={t.nav.menu}
+          >
+            {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
+        </div>
       </nav>
 
       {/* Mobile menu */}
@@ -144,12 +160,23 @@ export default function Header() {
                 {link.label}
               </Link>
             ))}
+
+            <div className="py-3 border-b border-gray-100">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-2">
+                {t.nav.languageLabel}
+              </p>
+              <LanguageSwitcher
+                variant="pills"
+                onSelect={() => setOpen(false)}
+              />
+            </div>
+
             <Link
               href="/contact"
               onClick={() => setOpen(false)}
               className="mt-3 text-center rounded-lg bg-yellow-500 px-5 py-3 font-bold text-gray-900 shadow hover:bg-yellow-400"
             >
-              Demander un Devis
+              {t.common.requestQuote}
             </Link>
             <a
               href={whatsappLink()}
@@ -158,7 +185,7 @@ export default function Header() {
               onClick={() => setOpen(false)}
               className="mt-2 text-center rounded-lg bg-[#25D366] px-5 py-3 font-bold text-white shadow hover:bg-green-600 flex items-center justify-center gap-2"
             >
-              <MessageCircle className="h-5 w-5" /> WhatsApp
+              <MessageCircle className="h-5 w-5" /> {t.common.whatsapp}
             </a>
           </div>
         </div>

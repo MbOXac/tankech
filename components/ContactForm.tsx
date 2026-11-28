@@ -1,8 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { whatsappLink } from "@/data/siteConfig";
 import { servicesData, type ServiceCategory } from "@/data/servicesData";
+import { useLanguage } from "@/components/LanguageProvider";
+import { localizeServices } from "@/lib/i18nContent";
 import { Send, Loader2, Check, MessageCircle, AlertCircle } from "lucide-react";
 
 const initialForm = {
@@ -32,6 +34,12 @@ export default function ContactForm({
   defaultService = "",
   defaultMessage = "",
 }: ContactFormProps) {
+  const { locale, t } = useLanguage();
+  const localizedServices = useMemo(
+    () => localizeServices(services, locale),
+    [services, locale]
+  );
+
   const [form, setForm] = useState({
     ...initialForm,
     service: defaultService,
@@ -83,15 +91,11 @@ Je souhaite demander un devis :
       };
 
       if (!res.ok || !data.ok) {
-        setError(
-          data.error ||
-            "Une erreur est survenue. Vous pouvez nous contacter via WhatsApp."
-        );
+        setError(data.error || t.contactForm.genericError);
         setSubmitting(false);
         return;
       }
 
-      // If neither DB nor email is configured yet, automatically open WhatsApp as fallback
       if (!data.savedToDb && !data.emailSent) {
         window.open(waUrl, "_blank", "noopener,noreferrer");
       }
@@ -102,9 +106,7 @@ Je souhaite demander un devis :
         emailSent: Boolean(data.emailSent),
       });
     } catch {
-      setError(
-        "Impossible de joindre le serveur. Veuillez réessayer ou utiliser WhatsApp."
-      );
+      setError(t.contactForm.networkError);
     } finally {
       setSubmitting(false);
     }
@@ -118,12 +120,14 @@ Je souhaite demander un devis :
           <Check className="h-8 w-8 text-green-600" />
         </div>
         <h3 className="text-2xl font-bold text-gray-900">
-          {delivered ? "Demande envoyée !" : "Demande prête sur WhatsApp !"}
+          {delivered
+            ? t.contactForm.successDeliveredTitle
+            : t.contactForm.successWhatsappTitle}
         </h3>
         <p className="mt-2 text-gray-500">
           {delivered
-            ? "Votre demande de devis a bien été enregistrée. Nous vous recontactons sous 24h."
-            : "WhatsApp s'est ouvert avec votre message pré-rempli. Envoyez-le pour recevoir votre devis sous 24h."}
+            ? t.contactForm.successDeliveredDesc
+            : t.contactForm.successWhatsappDesc}
         </p>
         <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
           <a
@@ -133,7 +137,9 @@ Je souhaite demander un devis :
             className="inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-6 py-3 text-sm font-bold text-white shadow transition hover:bg-green-600"
           >
             <MessageCircle className="h-4 w-4" />{" "}
-            {delivered ? "Suivre aussi sur WhatsApp" : "Ouvrir WhatsApp"}
+            {delivered
+              ? t.contactForm.followOnWhatsapp
+              : t.contactForm.openWhatsapp}
           </a>
           <button
             type="button"
@@ -143,7 +149,7 @@ Je souhaite demander un devis :
             }}
             className="rounded-xl border border-gray-200 px-6 py-3 text-sm font-bold text-gray-700 transition hover:bg-gray-50"
           >
-            Nouvelle demande
+            {t.contactForm.newRequest}
           </button>
         </div>
       </div>
@@ -153,7 +159,7 @@ Je souhaite demander un devis :
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       <h3 className="text-xl font-bold text-gray-900 mb-2">
-        Demander un Devis Gratuit
+        {t.contactForm.title}
       </h3>
 
       {error && (
@@ -181,8 +187,8 @@ Je souhaite demander un devis :
         <input
           required
           type="text"
-          aria-label="Nom complet"
-          placeholder="Nom complet *"
+          aria-label={t.contactForm.fullName}
+          placeholder={t.contactForm.fullName}
           value={form.name}
           onChange={(e) => setForm({ ...form, name: e.target.value })}
           className="rounded-lg border border-gray-200 px-4 py-3 text-sm focus:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-100"
@@ -190,8 +196,8 @@ Je souhaite demander un devis :
         <input
           required
           type="tel"
-          aria-label="Téléphone"
-          placeholder="Téléphone *"
+          aria-label={t.contactForm.phone}
+          placeholder={t.contactForm.phone}
           value={form.phone}
           onChange={(e) => setForm({ ...form, phone: e.target.value })}
           className="rounded-lg border border-gray-200 px-4 py-3 text-sm focus:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-100"
@@ -200,8 +206,8 @@ Je souhaite demander un devis :
 
       <input
         type="email"
-        aria-label="Email"
-        placeholder="Email (optionnel)"
+        aria-label={t.contactForm.emailOptional}
+        placeholder={t.contactForm.emailOptional}
         value={form.email}
         onChange={(e) => setForm({ ...form, email: e.target.value })}
         className="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm focus:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-100"
@@ -209,22 +215,22 @@ Je souhaite demander un devis :
 
       <div className="grid gap-4 sm:grid-cols-2">
         <select
-          aria-label="Service souhaité"
+          aria-label={t.contactForm.selectService}
           value={form.service}
           onChange={(e) => setForm({ ...form, service: e.target.value })}
           className="rounded-lg border border-gray-200 px-4 py-3 text-sm focus:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-100 text-gray-600"
         >
-          <option value="">Sélectionnez un service</option>
-          {services.map((s) => (
-            <option key={s.slug} value={s.title}>
-              {s.title}
+          <option value="">{t.contactForm.selectService}</option>
+          {services.map((raw, idx) => (
+            <option key={raw.slug} value={raw.title}>
+              {localizedServices[idx]?.title ?? raw.title}
             </option>
           ))}
         </select>
         <input
           type="text"
-          aria-label="Ville"
-          placeholder="Ville"
+          aria-label={t.contactForm.city}
+          placeholder={t.contactForm.city}
           value={form.city}
           onChange={(e) => setForm({ ...form, city: e.target.value })}
           className="rounded-lg border border-gray-200 px-4 py-3 text-sm focus:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-100"
@@ -232,8 +238,8 @@ Je souhaite demander un devis :
       </div>
 
       <textarea
-        aria-label="Description du projet"
-        placeholder="Décrivez votre projet…"
+        aria-label={t.contactForm.describeProject}
+        placeholder={t.contactForm.describeProject}
         rows={5}
         value={form.message}
         onChange={(e) => setForm({ ...form, message: e.target.value })}
@@ -247,17 +253,17 @@ Je souhaite demander un devis :
       >
         {submitting ? (
           <>
-            <Loader2 className="h-5 w-5 animate-spin" /> Envoi en cours…
+            <Loader2 className="h-5 w-5 animate-spin" /> {t.contactForm.sending}
           </>
         ) : (
           <>
-            <Send className="h-5 w-5" /> Envoyer la Demande
+            <Send className="h-5 w-5" /> {t.contactForm.submitBtn}
           </>
         )}
       </button>
 
       <p className="text-center text-xs text-gray-400">
-        Devis gratuit et sans engagement — réponse sous 24h
+        {t.contactForm.footnote}
       </p>
     </form>
   );

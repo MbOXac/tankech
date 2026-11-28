@@ -5,10 +5,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { siteConfig, whatsappLink } from "@/data/siteConfig";
 import {
-  CHANTIER_STATUS_LABELS,
   type ChantierPhoto,
   type ChantierStatus,
 } from "@/lib/types";
+import { useLanguage } from "@/components/LanguageProvider";
+import { LOCALE_META } from "@/lib/i18n";
+import { localizeStage } from "@/lib/i18nContent";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
 import {
   Lock,
   ShieldCheck,
@@ -36,15 +39,10 @@ interface PublicChantier {
   updatedAt: string;
 }
 
-const MILESTONES = [
-  { label: "Préparation", min: 0 },
-  { label: "Gros Œuvre", min: 25 },
-  { label: "Second Œuvre", min: 55 },
-  { label: "Finitions", min: 80 },
-  { label: "Livraison", min: 100 },
-];
+const MILESTONE_THRESHOLDS = [0, 25, 55, 80, 100] as const;
 
 export default function ClientTrackingView({ code }: { code: string }) {
+  const { locale, t } = useLanguage();
   const [checking, setChecking] = useState(true);
   const [linkError, setLinkError] = useState<string | null>(null);
   const [pin, setPin] = useState("");
@@ -65,15 +63,13 @@ export default function ClientTrackingView({ code }: { code: string }) {
         };
         if (!active) return;
         if (!res.ok || !data.exists) {
-          setLinkError(
-            data.error || "Ce lien de suivi est invalide ou désactivé."
-          );
+          setLinkError(data.error || "__INVALID__");
         }
         setChecking(false);
       })
       .catch(() => {
         if (active) {
-          setLinkError("Impossible de vérifier ce lien de suivi.");
+          setLinkError("__INVALID__");
           setChecking(false);
         }
       });
@@ -98,12 +94,12 @@ export default function ClientTrackingView({ code }: { code: string }) {
         error?: string;
       };
       if (!res.ok || !data.chantier) {
-        setPinError(data.error || "Code PIN incorrect.");
+        setPinError(data.error || t.contactForm.genericError);
         return;
       }
       setChantier(data.chantier);
     } catch {
-      setPinError("Erreur de connexion. Réessayez.");
+      setPinError(t.contactForm.networkError);
     } finally {
       setUnlocking(false);
     }
@@ -121,6 +117,9 @@ export default function ClientTrackingView({ code }: { code: string }) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#FAF8F4] px-4">
         <div className="w-full max-w-md rounded-3xl bg-white border border-stone-200 p-8 text-center shadow-xl">
+          <div className="flex justify-end mb-2">
+            <LanguageSwitcher />
+          </div>
           <div className="mx-auto mb-4 inline-flex rounded-2xl bg-stone-50 p-3">
             <Image
               src={siteConfig.logo}
@@ -134,9 +133,11 @@ export default function ClientTrackingView({ code }: { code: string }) {
             <AlertCircle className="h-6 w-6" />
           </div>
           <h1 className="text-xl font-black text-[#0B1F44]">
-            Lien indisponible
+            {t.tracking.invalidTitle}
           </h1>
-          <p className="mt-2 text-sm text-gray-500">{linkError}</p>
+          <p className="mt-2 text-sm text-gray-500">
+            {linkError === "__INVALID__" ? t.tracking.invalidFallback : linkError}
+          </p>
           <div className="mt-6 flex flex-col gap-2">
             <a
               href={whatsappLink(
@@ -146,13 +147,13 @@ export default function ClientTrackingView({ code }: { code: string }) {
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-5 py-3 text-sm font-bold text-white hover:bg-green-600 transition"
             >
-              <MessageCircle className="h-4 w-4" /> Contacter TANKECH
+              <MessageCircle className="h-4 w-4" /> {t.tracking.contactTankech}
             </a>
             <Link
               href="/"
               className="text-xs font-semibold text-gray-400 hover:text-gray-700 mt-2"
             >
-              Retour au site TANKECH
+              {t.tracking.backToSite}
             </Link>
           </div>
         </div>
@@ -165,6 +166,9 @@ export default function ClientTrackingView({ code }: { code: string }) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-gradient-to-b from-[#FAF8F4] to-stone-100 px-4 py-12">
         <div className="w-full max-w-md rounded-3xl bg-white border border-stone-200/80 p-8 shadow-2xl">
+          <div className="flex justify-end mb-2">
+            <LanguageSwitcher />
+          </div>
           <div className="text-center mb-6">
             <div className="mx-auto mb-4 inline-flex rounded-2xl bg-stone-50 border border-stone-100 px-4 py-3">
               <Image
@@ -176,14 +180,13 @@ export default function ClientTrackingView({ code }: { code: string }) {
               />
             </div>
             <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-xs font-bold text-amber-800">
-              <Lock className="h-3.5 w-3.5" /> Espace Client Sécurisé
+              <Lock className="h-3.5 w-3.5" /> {t.tracking.secureSpace}
             </div>
             <h1 className="mt-3 text-2xl font-black text-[#0B1F44]">
-              Suivi de votre chantier
+              {t.tracking.title}
             </h1>
             <p className="mt-1.5 text-sm text-gray-500">
-              Saisissez le code PIN à 4 chiffres transmis par votre chef de
-              projet TANKECH.
+              {t.tracking.pinPrompt}
             </p>
           </div>
 
@@ -202,8 +205,9 @@ export default function ClientTrackingView({ code }: { code: string }) {
               pattern="[0-9]{4,6}"
               maxLength={6}
               autoFocus
-              aria-label="Code PIN client"
-              placeholder="••••"
+              dir="ltr"
+              aria-label="PIN"
+              placeholder={t.tracking.pinPlaceholder}
               value={pin}
               onChange={(e) => setPin(e.target.value.replace(/\D/g, ""))}
               className="w-full rounded-2xl border-2 border-stone-200 bg-stone-50 px-4 py-4 text-center text-2xl font-black tracking-[0.5em] text-[#0B1F44] focus:border-amber-500 focus:bg-white focus:outline-none transition"
@@ -215,19 +219,20 @@ export default function ClientTrackingView({ code }: { code: string }) {
             >
               {unlocking ? (
                 <>
-                  <Loader2 className="h-4 w-4 animate-spin" /> Vérification…
+                  <Loader2 className="h-4 w-4 animate-spin" />{" "}
+                  {t.tracking.verifying}
                 </>
               ) : (
                 <>
-                  <ShieldCheck className="h-4 w-4 text-yellow-400" /> Accéder à
-                  mon suivi
+                  <ShieldCheck className="h-4 w-4 text-yellow-400" />{" "}
+                  {t.tracking.unlockBtn}
                 </>
               )}
             </button>
           </form>
 
           <p className="mt-6 text-center text-[11px] text-gray-400">
-            Code oublié ?{" "}
+            {t.tracking.forgotPin}{" "}
             <a
               href={whatsappLink(
                 "Bonjour TANKECH, pouvez-vous me renvoyer mon code PIN de suivi de chantier ?"
@@ -236,7 +241,7 @@ export default function ClientTrackingView({ code }: { code: string }) {
               rel="noopener noreferrer"
               className="font-bold text-amber-700 hover:underline"
             >
-              Demander sur WhatsApp
+              {t.tracking.askWhatsapp}
             </a>
           </p>
         </div>
@@ -245,14 +250,14 @@ export default function ClientTrackingView({ code }: { code: string }) {
   }
 
   // Step 2: Unlocked VIP Client Progress Portal
-  const statusLabel =
-    CHANTIER_STATUS_LABELS[chantier.status] ?? chantier.status;
+  const statusLabel = t.tracking.statuses[chantier.status] ?? chantier.status;
+  const dateLocale = LOCALE_META[locale].numberLocale;
 
   return (
     <div className="min-h-screen bg-[#FAF8F4] pb-16">
       {/* Clean VIP Top Bar */}
       <header className="border-b border-stone-200 bg-white/95 backdrop-blur sticky top-0 z-20">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3.5">
+        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3.5 gap-2">
           <div className="flex items-center gap-3">
             <Image
               src={siteConfig.logo}
@@ -261,23 +266,24 @@ export default function ClientTrackingView({ code }: { code: string }) {
               height={55}
               className="h-9 w-auto object-contain"
             />
-            <div className="hidden sm:block border-l border-stone-200 pl-3">
+            <div className="hidden sm:block border-s border-stone-200 ps-3">
               <p className="text-xs font-extrabold text-[#0B1F44]">
-                Suivi de Chantier Privé
+                {t.tracking.privateTracking}
               </p>
               <p className="text-[11px] text-gray-400">
-                Mis à jour le{" "}
-                {new Date(chantier.updatedAt).toLocaleDateString("fr-MA")}
+                {t.tracking.updatedOn}{" "}
+                {new Date(chantier.updatedAt).toLocaleDateString(dateLocale)}
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-2">
+            <LanguageSwitcher />
             <a
               href={`tel:${siteConfig.phoneRaw}`}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3.5 py-2 text-xs font-bold text-[#0B1F44] hover:bg-stone-50 transition"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3 py-2 text-xs font-bold text-[#0B1F44] hover:bg-stone-50 transition"
             >
-              <Phone className="h-3.5 w-3.5 text-amber-600" /> Appeler
+              <Phone className="h-3.5 w-3.5 text-amber-600" /> {t.common.call}
             </a>
             <a
               href={whatsappLink(
@@ -285,9 +291,9 @@ export default function ClientTrackingView({ code }: { code: string }) {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#25D366] px-3.5 py-2 text-xs font-bold text-white hover:bg-green-600 transition"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#25D366] px-3 py-2 text-xs font-bold text-white hover:bg-green-600 transition"
             >
-              <MessageCircle className="h-3.5 w-3.5" /> WhatsApp
+              <MessageCircle className="h-3.5 w-3.5" /> {t.common.whatsapp}
             </a>
           </div>
         </div>
@@ -300,7 +306,7 @@ export default function ClientTrackingView({ code }: { code: string }) {
             <div>
               {chantier.clientName && (
                 <p className="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">
-                  Bonjour {chantier.clientName}
+                  {t.tracking.hello} {chantier.clientName}
                 </p>
               )}
               <h1 className="text-2xl sm:text-3xl font-black text-[#0B1F44]">
@@ -319,11 +325,13 @@ export default function ClientTrackingView({ code }: { code: string }) {
                 {chantier.startDate && (
                   <span className="inline-flex items-center gap-1">
                     <Calendar className="h-3.5 w-3.5 text-gray-400" />
-                    Début : {chantier.startDate}
+                    {t.tracking.startLabel} {chantier.startDate}
                   </span>
                 )}
                 {chantier.endDate && (
-                  <span>Livraison estimée : {chantier.endDate}</span>
+                  <span>
+                    {t.tracking.estimatedDelivery} {chantier.endDate}
+                  </span>
                 )}
               </div>
             </div>
@@ -338,13 +346,16 @@ export default function ClientTrackingView({ code }: { code: string }) {
             <div className="flex items-end justify-between mb-3">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-white/60">
-                  Avancement global des travaux
+                  {t.tracking.globalProgress}
                 </p>
                 <p className="text-sm text-white/80 mt-0.5">
-                  Actualisé directement par votre chef de chantier
+                  {t.tracking.updatedByManager}
                 </p>
               </div>
-              <span className="text-4xl font-black text-yellow-400 tabular-nums">
+              <span
+                dir="ltr"
+                className="text-4xl font-black text-yellow-400 tabular-nums"
+              >
                 {chantier.progress}%
               </span>
             </div>
@@ -358,10 +369,10 @@ export default function ClientTrackingView({ code }: { code: string }) {
 
             {/* Milestones */}
             <div className="mt-5 grid grid-cols-5 gap-1 text-center">
-              {MILESTONES.map((m) => {
-                const reached = chantier.progress >= m.min;
+              {t.tracking.milestones.map((label, idx) => {
+                const reached = chantier.progress >= MILESTONE_THRESHOLDS[idx];
                 return (
-                  <div key={m.label} className="space-y-1">
+                  <div key={label} className="space-y-1">
                     <div
                       className={`mx-auto h-2 w-2 rounded-full ${
                         reached ? "bg-yellow-400" : "bg-white/25"
@@ -372,7 +383,7 @@ export default function ClientTrackingView({ code }: { code: string }) {
                         reached ? "text-white" : "text-white/40"
                       }`}
                     >
-                      {m.label}
+                      {label}
                     </p>
                   </div>
                 );
@@ -386,49 +397,53 @@ export default function ClientTrackingView({ code }: { code: string }) {
           <div className="flex items-center justify-between mb-5">
             <h2 className="text-lg sm:text-xl font-black text-[#0B1F44] flex items-center gap-2">
               <Camera className="h-5 w-5 text-amber-600" />
-              Photos d&apos;avancement ({chantier.photos.length})
+              {t.tracking.photosTitle} ({chantier.photos.length})
             </h2>
           </div>
 
           {chantier.photos.length === 0 ? (
             <div className="rounded-2xl bg-stone-50 border border-stone-100 p-10 text-center text-sm text-gray-500">
-              Les premières photos de votre chantier seront publiées ici dès le
-              démarrage des étapes.
+              {t.tracking.noPhotosYet}
             </div>
           ) : (
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {chantier.photos.map((photo) => (
-                <button
-                  key={photo.id}
-                  type="button"
-                  onClick={() => setLightboxPhoto(photo)}
-                  className="group text-left overflow-hidden rounded-2xl border border-stone-200 bg-stone-50 shadow-xs hover:shadow-lg transition"
-                >
-                  <div className="relative aspect-[4/3] overflow-hidden bg-stone-200">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={photo.url}
-                      alt={photo.caption || photo.stage || chantier.name}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    {photo.stage && (
-                      <span className="absolute top-3 left-3 rounded-lg bg-[#0B1F44]/85 px-2.5 py-1 text-[11px] font-bold text-yellow-400 backdrop-blur-sm">
-                        {photo.stage}
-                      </span>
-                    )}
-                  </div>
-                  <div className="p-3.5">
-                    <p className="text-sm font-bold text-gray-900">
-                      {photo.caption || photo.stage || "Avancement chantier"}
-                    </p>
-                    {photo.date && (
-                      <p className="mt-0.5 text-xs text-gray-400">
-                        {photo.date}
+              {chantier.photos.map((photo) => {
+                const localizedStage = photo.stage
+                  ? localizeStage(photo.stage, locale)
+                  : "";
+                return (
+                  <button
+                    key={photo.id}
+                    type="button"
+                    onClick={() => setLightboxPhoto(photo)}
+                    className="group text-start overflow-hidden rounded-2xl border border-stone-200 bg-stone-50 shadow-xs hover:shadow-lg transition"
+                  >
+                    <div className="relative aspect-[4/3] overflow-hidden bg-stone-200">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={photo.url}
+                        alt={photo.caption || localizedStage || chantier.name}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                      {localizedStage && (
+                        <span className="absolute top-3 start-3 rounded-lg bg-[#0B1F44]/85 px-2.5 py-1 text-[11px] font-bold text-yellow-400 backdrop-blur-sm">
+                          {localizedStage}
+                        </span>
+                      )}
+                    </div>
+                    <div className="p-3.5">
+                      <p className="text-sm font-bold text-gray-900">
+                        {photo.caption || localizedStage || chantier.name}
                       </p>
-                    )}
-                  </div>
-                </button>
-              ))}
+                      {photo.date && (
+                        <p className="mt-0.5 text-xs text-gray-400">
+                          {photo.date}
+                        </p>
+                      )}
+                    </div>
+                  </button>
+                );
+              })}
             </div>
           )}
         </section>
@@ -445,8 +460,8 @@ export default function ClientTrackingView({ code }: { code: string }) {
           <button
             type="button"
             onClick={() => setLightboxPhoto(null)}
-            aria-label="Fermer"
-            className="absolute top-4 right-4 rounded-full bg-white/15 p-2.5 text-white hover:bg-white/25"
+            aria-label={t.common.close}
+            className="absolute top-4 end-4 rounded-full bg-white/15 p-2.5 text-white hover:bg-white/25"
           >
             <X className="h-6 w-6" />
           </button>
@@ -463,7 +478,9 @@ export default function ClientTrackingView({ code }: { code: string }) {
             <div className="p-4 text-white flex items-center justify-between gap-4">
               <div>
                 <p className="font-bold text-sm">
-                  {lightboxPhoto.stage}
+                  {lightboxPhoto.stage
+                    ? localizeStage(lightboxPhoto.stage, locale)
+                    : ""}
                   {lightboxPhoto.caption ? ` — ${lightboxPhoto.caption}` : ""}
                 </p>
                 {lightboxPhoto.date && (
