@@ -403,8 +403,8 @@ export const translations: Record<Locale, Dictionary> = {
     },
     stats: {
       items: [
-        { value: 150, suffix: "+", label: "Projets Réalisés" },
-        { value: 10, suffix: "+", label: "Ans d'Expérience" },
+        { value: 67, suffix: "+", label: "Projets Réalisés" },
+        { value: 7, suffix: "+", label: "Ans d'Expérience" },
         { value: 98, suffix: "%", label: "Clients Satisfaits" },
         { value: 24, suffix: "/7", label: "Disponibilité Urgence" },
       ],
@@ -687,29 +687,29 @@ export const translations: Record<Locale, Dictionary> = {
       timelineHighlight: "Parcours",
       timeline: [
         {
-          year: "2015",
+          year: "2019",
           title: "Création de TANKECH",
           text: "Fondation à Tanger avec une équipe de 5 artisans passionnés.",
         },
         {
-          year: "2018",
+          year: "2020",
           title: "Expansion des Services",
           text: "Ajout de plomberie, électricité et peinture à notre offre.",
         },
         {
-          year: "2020",
+          year: "2022",
           title: "Service d'Urgence 24/7",
           text: "Lancement de notre service d'intervention rapide disponible 24h/24.",
         },
         {
-          year: "2023",
-          title: "100+ Projets Réalisés",
-          text: "Cap des 100 projets franchi avec un taux de satisfaction de 98%.",
-        },
-        {
-          year: "2025",
+          year: "2024",
           title: "Couverture Régionale",
           text: "Intervention dans tout le Nord du Maroc : Tanger, Tétouan, Al Hoceima.",
+        },
+        {
+          year: "2026",
+          title: "67+ Projets Réalisés",
+          text: "Plus de 67 projets livrés avec 7 ans d'expérience et 98% de satisfaction client.",
         },
       ],
       certPart1: "Certifications &",
@@ -900,8 +900,8 @@ export const translations: Record<Locale, Dictionary> = {
     },
     stats: {
       items: [
-        { value: 150, suffix: "+", label: "مشروع منجز" },
-        { value: 10, suffix: "+", label: "سنوات من الخبرة" },
+        { value: 67, suffix: "+", label: "مشروع منجز" },
+        { value: 7, suffix: "+", label: "سنوات من الخبرة" },
         { value: 98, suffix: "%", label: "عملاء راضون" },
         { value: 24, suffix: "/7", label: "خدمة طوارئ متواصلة" },
       ],
@@ -1178,29 +1178,29 @@ export const translations: Record<Locale, Dictionary> = {
       timelineHighlight: "مسارنا",
       timeline: [
         {
-          year: "2015",
+          year: "2019",
           title: "تأسيس TANKECH",
           text: "الانطلاقة في طنجة بفريق من 5 حرفيين شغوفين.",
         },
         {
-          year: "2018",
+          year: "2020",
           title: "توسيع الخدمات",
           text: "إضافة أقسام السباكة، الكهرباء والصباغة الاحترافية.",
         },
         {
-          year: "2020",
+          year: "2022",
           title: "خدمة الطوارئ 24/7",
           text: "إطلاق خدمة التدخل السريع على مدار الساعة.",
         },
         {
-          year: "2023",
-          title: "+100 مشروع منجز",
-          text: "تجاوز حاجز 100 مشروع بنسبة رضا بلغت 98%.",
-        },
-        {
-          year: "2025",
+          year: "2024",
           title: "تغطية جهوية شاملة",
           text: "تغطية كامل شمال المغرب: طنجة، تطوان، الحسيمة والنواحي.",
+        },
+        {
+          year: "2026",
+          title: "+67 مشروع منجز",
+          text: "أكثر من 67 مشروعاً منجزاً بـ 7 سنوات من الخبرة ونسبة رضا 98%.",
         },
       ],
       certPart1: "الشهادات",
@@ -1387,8 +1387,8 @@ export const translations: Record<Locale, Dictionary> = {
     },
     stats: {
       items: [
-        { value: 150, suffix: "+", label: "Completed Projects" },
-        { value: 10, suffix: "+", label: "Years of Experience" },
+        { value: 67, suffix: "+", label: "Completed Projects" },
+        { value: 7, suffix: "+", label: "Years of Experience" },
         { value: 98, suffix: "%", label: "Satisfied Clients" },
         { value: 24, suffix: "/7", label: "Emergency Support" },
       ],
@@ -1670,29 +1670,29 @@ export const translations: Record<Locale, Dictionary> = {
       timelineHighlight: "Journey",
       timeline: [
         {
-          year: "2015",
+          year: "2019",
           title: "TANKECH Founded",
           text: "Launched in Tangier with a core team of 5 passionate craftsmen.",
         },
         {
-          year: "2018",
+          year: "2020",
           title: "Service Expansion",
           text: "Added dedicated plumbing, electrical, and finishing teams.",
         },
         {
-          year: "2020",
+          year: "2022",
           title: "24/7 Emergency Unit",
           text: "Launched rapid round-the-clock emergency response.",
         },
         {
-          year: "2023",
-          title: "100+ Projects Delivered",
-          text: "Passed 100 completed projects with a 98% client satisfaction rate.",
-        },
-        {
-          year: "2025",
+          year: "2024",
           title: "Regional Coverage",
           text: "Operating across Northern Morocco: Tangier, Tetouan, Al Hoceima.",
+        },
+        {
+          year: "2026",
+          title: "67+ Projects Delivered",
+          text: "Over 67 completed projects with 7 years of experience and a 98% client satisfaction rate.",
         },
       ],
       certPart1: "Certifications &",
@@ -1882,8 +1882,8 @@ export const translations: Record<Locale, Dictionary> = {
     },
     stats: {
       items: [
-        { value: 150, suffix: "+", label: "Proyectos Realizados" },
-        { value: 10, suffix: "+", label: "Años de Experiencia" },
+        { value: 67, suffix: "+", label: "Proyectos Realizados" },
+        { value: 7, suffix: "+", label: "Años de Experiencia" },
         { value: 98, suffix: "%", label: "Clientes Satisfechos" },
         { value: 24, suffix: "/7", label: "Urgencias Disponibles" },
       ],
@@ -2166,29 +2166,29 @@ export const translations: Record<Locale, Dictionary> = {
       timelineHighlight: "Trayectoria",
       timeline: [
         {
-          year: "2015",
+          year: "2019",
           title: "Fundación de TANKECH",
           text: "Inicio en Tánger con un equipo de 5 artesanos apasionados.",
         },
         {
-          year: "2018",
+          year: "2020",
           title: "Ampliación de Servicios",
           text: "Incorporación de fontanería, electricidad y pintura profesional.",
         },
         {
-          year: "2020",
+          year: "2022",
           title: "Urgencias 24/7",
           text: "Lanzamiento de nuestro servicio de respuesta rápida las 24 horas.",
         },
         {
-          year: "2023",
-          title: "100+ Proyectos Entregados",
-          text: "Superamos los 100 proyectos con un 98% de satisfacción.",
-        },
-        {
-          year: "2025",
+          year: "2024",
           title: "Cobertura Regional",
           text: "Obras en todo el Norte de Marruecos: Tánger, Tetuán, Alhucemas.",
+        },
+        {
+          year: "2026",
+          title: "67+ Proyectos Entregados",
+          text: "Más de 67 proyectos entregados con 7 años de experiencia y un 98% de satisfacción.",
         },
       ],
       certPart1: "Certificaciones y",
