@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { siteConfig, whatsappLink } from "@/data/siteConfig";
 import { servicesData } from "@/data/servicesData";
+import { QUALIFICATIONS_COPY } from "@/data/qualificationsData";
 import { useLanguage } from "@/components/LanguageProvider";
 import { localizeServices } from "@/lib/i18nContent";
 import BrochureButton from "@/components/BrochureButton";
@@ -176,6 +177,11 @@ export default function Footer() {
               <li>
                 <Link href="/about" className="text-sm text-white/50 hover:text-yellow-400 transition">
                   {t.nav.about}
+                </Link>
+              </li>
+              <li>
+                <Link href="/about#qualifications" className="text-sm text-white/50 hover:text-yellow-400 transition">
+                  {QUALIFICATIONS_COPY[locale].footerLinkLabel}
                 </Link>
               </li>
               <li>

@@ -710,10 +710,10 @@ const TESTIMONIAL_OVERLAYS: Record<
       text: "حالة تسرب مستعجلة في الساعة الحادية عشرة ليلاً بمطعمي. وصل فريق TANKECH خلال 45 دقيقة وحل المشكل بكفاءة عالية.",
     },
     t4: {
-      role: "مدير شركة",
+      role: "مدير تجاري",
       location: "المنطقة الحرة، طنجة",
-      service: "الكهرباء والمنزل الذكي",
-      text: "تحديث شامل للكهرباء والإنارة في مكاتبنا. عمل متقن ومطابق للمعايير وبسعر شفاف ومناسب.",
+      service: "أرضيات الإيبوكسي الصناعية",
+      text: "تركيب أرضية إيبوكسي عالية المقاومة في صالة العرض والمستودع بمساحة 400 متر مربع. تسليم في الوقت المحدد وبجودة لامعة ومقاومة للاحتكاك.",
     },
     t5: {
       role: "مالكة رياض",
@@ -722,10 +722,10 @@ const TESTIMONIAL_OVERLAYS: Record<
       text: "التدلاكت الذي أنجزه حرفيو TANKECH في رياضنا تحفة فنية حقيقية. إتقان وحب للتفاصيل!",
     },
     t6: {
-      role: "مستثمر عقاري",
-      location: "طنجة",
-      service: "التجديد والتهيئة",
-      text: "تعاونت مع TANKECH في 3 مشاريع عقارية. جودة ثابتة، أسعار عادلة واحترام تام للآجال.",
+      role: "مهندس",
+      location: "إيوندي، طنجة",
+      service: "الكهرباء والمنزل الذكي",
+      text: "تمديدات كهربائية كاملة مع نظام المنزل الذكي. فريق محترف ومنظم ولوحة كهربائية مطابقة تماماً للمعايير.",
     },
   },
   en: {
@@ -748,10 +748,10 @@ const TESTIMONIAL_OVERLAYS: Record<
       text: "Major leak emergency at 11 PM in my restaurant. TANKECH arrived in 45 minutes and fixed everything cleanly. True lifesavers!",
     },
     t4: {
-      role: "Company Director",
+      role: "Commercial Director",
       location: "Free Zone, Tangier",
-      service: "Electrical",
-      text: "Full electrical upgrade and LED lighting in our offices. Neat, code-compliant work at a fair and transparent price.",
+      service: "Epoxy & Industrial Floors",
+      text: "High-resistance epoxy resin flooring installed across our 400 m² showroom and warehouse. Delivered on schedule with a glossy, slip-resistant finish.",
     },
     t5: {
       role: "Riad Owner",
@@ -760,10 +760,10 @@ const TESTIMONIAL_OVERLAYS: Record<
       text: "The Moroccan tadelakt applied by TANKECH's artisans in our riad is a true work of art. Genuine craftsmanship!",
     },
     t6: {
-      role: "Real Estate Investor",
-      location: "Tangier",
-      service: "Renovation",
-      text: "I have worked with TANKECH on 3 properties now. Consistent quality, fair pricing, and rock-solid reliability.",
+      role: "Engineer",
+      location: "Iondi, Tangier",
+      service: "Electrical & Smart Home",
+      text: "Complete electrical installation with smart-home automation. Clean, code-compliant panel and very knowledgeable team.",
     },
   },
   es: {
@@ -786,10 +786,10 @@ const TESTIMONIAL_OVERLAYS: Record<
       text: "Fuga urgente a las 23h en mi restaurante. El equipo de TANKECH llegó en 45 minutos y lo solucionó al instante. ¡Un servicio impecable!",
     },
     t4: {
-      role: "Director de Empresa",
+      role: "Director Comercial",
       location: "Zona Franca, Tánger",
-      service: "Electricidad",
-      text: "Actualización eléctrica completa e iluminación LED en nuestras oficinas. Trabajo limpio, conforme a normativa y precio transparente.",
+      service: "Resina Epoxi y Suelos",
+      text: "Aplicación de suelo de resina epoxi de alta resistencia en nuestro showroom y almacén de 400 m². Entregado a tiempo con un acabado brillante y antideslizante.",
     },
     t5: {
       role: "Propietaria de Riad",
@@ -798,10 +798,10 @@ const TESTIMONIAL_OVERLAYS: Record<
       text: "El tadelakt realizado por los artesanos de TANKECH en nuestro riad es una auténtica obra de arte. ¡Maestría tradicional!",
     },
     t6: {
-      role: "Inversor Inmobiliario",
-      location: "Tánger",
-      service: "Reformas",
-      text: "Ya he confiado 3 proyectos a TANKECH. Calidad constante, presupuestos claros y cumplimiento total de los plazos.",
+      role: "Ingeniero",
+      location: "Iondi, Tánger",
+      service: "Electricidad y Domótica",
+      text: "Instalación eléctrica completa con domótica. Equipo limpio, competente y cuadro eléctrico impecable conforme a normativa.",
     },
   },
 };

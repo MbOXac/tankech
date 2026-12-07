@@ -7,17 +7,25 @@ import { usePathname } from "next/navigation";
 import { siteConfig, whatsappLink } from "@/data/siteConfig";
 import { useLanguage } from "@/components/LanguageProvider";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
-import { Menu, X, Phone, MessageCircle } from "lucide-react";
+import { Menu, X, Phone, MessageCircle, Calculator } from "lucide-react";
+
+const SIMULATOR_NAV_LABEL = {
+  fr: "Simulateur",
+  ar: "حاسبة الميزانية",
+  en: "Estimator",
+  es: "Simulador",
+};
 
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
 
   const navLinks = [
     { href: "/", label: t.nav.home },
     { href: "/services", label: t.nav.services },
+    { href: "/#simulateur", label: SIMULATOR_NAV_LABEL[locale] },
     { href: "/about", label: t.nav.about },
     { href: "/contact", label: t.nav.contact },
   ];
@@ -61,7 +69,7 @@ export default function Header() {
             <a
               href={`tel:${siteConfig.phoneRaw}`}
               dir="ltr"
-              className="flex items-center gap-1 hover:text-yellow-400 transition"
+              className="flex items-center gap-1.5 hover:text-yellow-400 transition"
             >
               <Phone className="h-3 w-3" /> {siteConfig.phone}
             </a>
@@ -70,7 +78,7 @@ export default function Header() {
             href={whatsappLink()}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1 hover:text-green-400 transition"
+            className="flex items-center gap-1.5 hover:text-green-400 transition"
           >
             <MessageCircle className="h-3 w-3" /> {t.common.whatsapp}
           </a>
@@ -78,9 +86,12 @@ export default function Header() {
       </div>
 
       {/* Main nav */}
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 md:py-4">
+      <nav
+        aria-label="Navigation principale"
+        className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 md:py-4"
+      >
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-3 group">
+        <Link href="/" className="flex items-center gap-3 group shrink-0">
           <span
             className={`inline-flex items-center justify-center rounded-xl transition-all duration-300 ${
               solidNav
@@ -98,7 +109,7 @@ export default function Header() {
             />
           </span>
           <span
-            className={`hidden xl:inline text-xs font-medium transition-colors duration-300 ${
+            className={`hidden 2xl:inline text-xs font-medium transition-colors duration-300 ${
               solidNav ? "text-gray-500" : "text-white/80"
             }`}
           >
@@ -106,27 +117,54 @@ export default function Header() {
           </span>
         </Link>
 
-        {/* Desktop links + language switcher */}
-        <div className="hidden md:flex items-center gap-6 lg:gap-7">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={`text-sm font-medium transition-colors hover:text-yellow-500 ${
-                solidNav ? "text-gray-700" : "text-white/90"
-              }`}
-            >
-              {link.label}
-            </Link>
-          ))}
+        {/* Desktop links + separator + language switcher + distinct CTA */}
+        <div className="hidden md:flex items-center gap-3 lg:gap-4">
+          <ul className="flex items-center gap-1 lg:gap-2">
+            {navLinks.map((link) => {
+              const isActive =
+                link.href === "/"
+                  ? pathname === "/"
+                  : !link.href.startsWith("/#") &&
+                    pathname?.startsWith(link.href);
+
+              return (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-semibold whitespace-nowrap transition-colors ${
+                      isActive
+                        ? solidNav
+                          ? "bg-yellow-50 text-yellow-700"
+                          : "bg-white/15 text-yellow-400"
+                        : solidNav
+                          ? "text-gray-700 hover:bg-gray-100 hover:text-gray-900"
+                          : "text-white/90 hover:bg-white/10 hover:text-yellow-400"
+                    }`}
+                  >
+                    {link.href === "/#simulateur" && (
+                      <Calculator className="h-3.5 w-3.5 text-yellow-500 shrink-0" />
+                    )}
+                    {link.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+
+          <span
+            aria-hidden="true"
+            className={`h-5 w-px shrink-0 ${
+              solidNav ? "bg-gray-200" : "bg-white/20"
+            }`}
+          />
 
           <LanguageSwitcher inverted={!solidNav} />
 
           <Link
             href="/contact"
-            className="rounded-lg bg-yellow-500 px-5 py-2.5 text-sm font-bold text-gray-900 shadow transition hover:bg-yellow-400 hover:shadow-lg active:scale-95"
+            className="rounded-lg bg-yellow-500 px-5 py-2.5 text-sm font-bold text-gray-900 whitespace-nowrap shadow transition hover:bg-yellow-400 hover:shadow-lg active:scale-95"
           >
-            {t.common.requestQuote}
+            {t.common.requestFreeQuote}
           </Link>
         </div>
 
@@ -155,8 +193,11 @@ export default function Header() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="py-3 px-2 text-gray-800 font-medium hover:text-yellow-600 border-b border-gray-50"
+                className="flex items-center gap-2 py-3 px-2 text-gray-800 font-medium hover:text-yellow-600 border-b border-gray-50"
               >
+                {link.href === "/#simulateur" && (
+                  <Calculator className="h-4 w-4 text-yellow-600" />
+                )}
                 {link.label}
               </Link>
             ))}
@@ -176,16 +217,14 @@ export default function Header() {
               onClick={() => setOpen(false)}
               className="mt-3 text-center rounded-lg bg-yellow-500 px-5 py-3 font-bold text-gray-900 shadow hover:bg-yellow-400"
             >
-              {t.common.requestQuote}
+              {t.common.requestFreeQuote}
             </Link>
             <a
-              href={whatsappLink()}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={`tel:${siteConfig.phoneRaw}`}
               onClick={() => setOpen(false)}
-              className="mt-2 text-center rounded-lg bg-[#25D366] px-5 py-3 font-bold text-white shadow hover:bg-green-600 flex items-center justify-center gap-2"
+              className="mt-2 text-center rounded-lg bg-red-600 px-5 py-3 font-bold text-white shadow hover:bg-red-500 flex items-center justify-center gap-2"
             >
-              <MessageCircle className="h-5 w-5" /> {t.common.whatsapp}
+              <Phone className="h-5 w-5" /> {t.common.emergencyLabel}
             </a>
           </div>
         </div>

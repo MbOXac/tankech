@@ -31,6 +31,7 @@ export interface Project {
   surface?: string;
   duration?: string;
   year?: string;
+  materials?: string[];
   gallery?: ProjectPhoto[];
 }
 
@@ -46,8 +47,10 @@ export const projectsData: Project[] = [
     surface: "350 m²",
     duration: "8 mois",
     year: "2026",
+    materials: ["Béton armé C30", "Étanchéité SBS", "Menuiserie Alu"],
     description:
       "Construction complète d'une villa contemporaine de 350 m² avec piscine, fondations profondes en béton armé, étanchéité complète et finitions haut de gamme face à la baie de Tanger.",
+    beforeImage: "/services/gros-oeuvre.jpg",
     afterImage: "/og-image.jpg",
     featured: true,
     gallery: [
@@ -94,8 +97,10 @@ export const projectsData: Project[] = [
     surface: "120 m²",
     duration: "6 semaines",
     year: "2026",
+    materials: ["Carrelage 120×60", "Placo BA13", "Plomberie multicouche"],
     description:
       "Rénovation totale d'un appartement de 120 m² : ouverture de l'espace de vie, cuisine équipée moderne, salle de bain italienne, mise aux normes électrique et revêtements neufs.",
+    beforeImage: "/services/bricolage.jpg",
     afterImage: "/services/renovation.jpg",
     featured: true,
     gallery: [
@@ -142,8 +147,10 @@ export const projectsData: Project[] = [
     surface: "210 m²",
     duration: "3 mois",
     year: "2025",
+    materials: ["Tadelakt naturel", "Zellige artisanal", "Cèdre traité"],
     description:
       "Restauration authentique d'un riad historique avec traitement contre l'humidité, tadelakt artisanal, zellige traditionnel, boiseries en cèdre et patio lumineux.",
+    beforeImage: "/services/gros-oeuvre.jpg",
     afterImage: "/services/peinture.jpg",
     featured: true,
     gallery: [
@@ -182,8 +189,10 @@ export const projectsData: Project[] = [
     surface: "180 m²",
     duration: "5 semaines",
     year: "2025",
+    materials: ["Tableau triphasé", "Éclairage LED", "Domotique"],
     description:
       "Transformation d'un local commercial en espace de bureaux modernes avec distribution électrique triphasée, éclairage LED architectural, réseau informatique, climatisation et domotique.",
+    beforeImage: "/services/bricolage.jpg",
     afterImage: "/services/electricite.jpg",
     featured: false,
     gallery: [
@@ -222,9 +231,11 @@ export const projectsData: Project[] = [
     surface: "250 m²",
     duration: "7 mois",
     year: "2025",
+    materials: ["Planchers hourdis", "Étanchéité terrasse", "Alu thermique"],
     description:
       "Construction d'une maison familiale R+2 de 250 m² avec terrasse panoramique, étanchéité multicouche, façade moderne et finitions intérieures soignées.",
-    afterImage: "/services/gros-oeuvre.jpg",
+    beforeImage: "/services/gros-oeuvre.jpg",
+    afterImage: "/og-image.jpg",
     featured: false,
     gallery: [
       {
@@ -262,8 +273,10 @@ export const projectsData: Project[] = [
     surface: "95 m²",
     duration: "4 jours",
     year: "2026",
+    materials: ["Tubes multicouche", "Collecteurs laiton", "Détection thermique"],
     description:
       "Intervention rapide pour fuite encastrée importante — détection thermique sans casse inutile, remplacement complet des conduites en multicouche et remise en état des murs.",
+    beforeImage: "/services/bricolage.jpg",
     afterImage: "/services/plomberie.jpg",
     featured: false,
     gallery: [

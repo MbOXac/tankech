@@ -48,7 +48,7 @@ export async function sendQuoteEmail(quote: QuoteEmailInput): Promise<boolean> {
   const user = cleanEnv(process.env.GMAIL_USER);
   const pass = cleanEnv(process.env.GMAIL_APP_PASSWORD);
   const to =
-    cleanEnv(process.env.QUOTE_NOTIFICATION_EMAIL) || siteConfig.email || user;
+    cleanEnv(process.env.QUOTE_NOTIFICATION_EMAIL) || user || siteConfig.email;
 
   const transporter = nodemailer.createTransport({
     service: "gmail",

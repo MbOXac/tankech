@@ -1,16 +1,40 @@
 "use client";
 
 import Link from "next/link";
-import { siteConfig, whatsappLink } from "@/data/siteConfig";
+import { siteConfig } from "@/data/siteConfig";
 import { useLanguage } from "@/components/LanguageProvider";
 import FallbackImage from "./FallbackImage";
-import { Phone, ChevronDown } from "lucide-react";
+import { Calculator, FileText, Phone, ChevronDown } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 
+const HERO_DISTINCT_CTA = {
+  fr: {
+    simulator: "Simuler mon budget",
+    freeQuote: "Devis Gratuit 24h",
+    emergencyPrefix: "Urgence 24/7 :",
+  },
+  ar: {
+    simulator: "احسب ميزانيتك الآن",
+    freeQuote: "عرض سعر مجاني 24 ساعة",
+    emergencyPrefix: "طوارئ 24/7:",
+  },
+  en: {
+    simulator: "Estimate My Budget",
+    freeQuote: "Free Quote in 24h",
+    emergencyPrefix: "24/7 Emergency:",
+  },
+  es: {
+    simulator: "Simular mi presupuesto",
+    freeQuote: "Presupuesto Gratis 24h",
+    emergencyPrefix: "Urgencias 24/7:",
+  },
+};
+
 export default function Hero() {
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
   const [videoLoaded, setVideoLoaded] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const cta = HERO_DISTINCT_CTA[locale];
 
   useEffect(() => {
     if (siteConfig.heroVideo && videoRef.current) {
@@ -74,27 +98,44 @@ export default function Hero() {
           {t.hero.subtitle}
         </p>
 
-        {/* CTAs */}
+        {/* Distinct Purpose CTAs: Budget Simulator + Free Quote + 24/7 Emergency */}
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
           <Link
-            href="/contact"
-            className="w-full sm:w-auto rounded-xl bg-yellow-500 px-8 py-4 text-lg font-bold text-gray-900 shadow-lg transition hover:bg-yellow-400 hover:shadow-xl active:scale-95"
+            href="/#simulateur"
+            className="w-full sm:w-auto flex items-center justify-center gap-2.5 rounded-xl bg-yellow-500 px-8 py-4 text-lg font-bold text-gray-900 shadow-lg transition hover:bg-yellow-400 hover:shadow-xl active:scale-95"
           >
-            {t.hero.ctaPrimary}
+            <Calculator className="h-5 w-5" />
+            {cta.simulator}
           </Link>
-          <a
-            href={whatsappLink()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full sm:w-auto flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-8 py-4 text-lg font-bold text-white shadow-lg transition hover:bg-green-600 hover:shadow-xl active:scale-95"
+          <Link
+            href="/contact"
+            className="w-full sm:w-auto flex items-center justify-center gap-2.5 rounded-xl border border-white/25 bg-white/10 backdrop-blur-md px-8 py-4 text-lg font-bold text-white shadow-lg transition hover:bg-white/20 hover:shadow-xl active:scale-95"
           >
-            <Phone className="h-5 w-5" /> {t.hero.ctaWhatsapp}
+            <FileText className="h-5 w-5 text-yellow-400" />
+            {cta.freeQuote}
+          </Link>
+        </div>
+
+        {/* Direct 24/7 Emergency Hotline */}
+        <div className="mt-5 flex justify-center">
+          <a
+            href={`tel:${siteConfig.phoneRaw}`}
+            className="inline-flex items-center gap-2 rounded-full bg-red-600/20 border border-red-500/40 px-4 py-1.5 text-sm font-semibold text-white/95 backdrop-blur-sm transition hover:bg-red-600/35"
+          >
+            <Phone className="h-3.5 w-3.5 text-red-400" />
+            <span>{cta.emergencyPrefix}</span>
+            <span dir="ltr" className="font-bold text-yellow-300">
+              {siteConfig.phone}
+            </span>
           </a>
         </div>
 
         {/* Scroll indicator */}
-        <div className="mt-12 animate-bounce">
-          <ChevronDown className="mx-auto h-8 w-8 text-white/40" aria-hidden="true" />
+        <div className="mt-10 animate-bounce">
+          <ChevronDown
+            className="mx-auto h-8 w-8 text-white/40"
+            aria-hidden="true"
+          />
         </div>
       </div>
     </section>

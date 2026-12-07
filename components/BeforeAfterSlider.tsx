@@ -15,6 +15,13 @@ interface BeforeAfterSliderProps {
   sizes?: string;
 }
 
+const COMPARE_LABELS = {
+  fr: "Comparer",
+  ar: "مقارنة",
+  en: "Compare",
+  es: "Comparar",
+};
+
 export default function BeforeAfterSlider({
   beforeSrc,
   afterSrc,
@@ -24,7 +31,7 @@ export default function BeforeAfterSlider({
   className = "h-72 md:h-96",
   sizes = "(max-width: 768px) 100vw, 50vw",
 }: BeforeAfterSliderProps) {
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
   const resolvedBefore = beforeLabel ?? t.common.before;
   const resolvedAfter = afterLabel ?? t.common.after;
 
@@ -38,10 +45,11 @@ export default function BeforeAfterSlider({
     const rect = el.getBoundingClientRect();
     if (rect.width <= 0) return;
     const pct = ((clientX - rect.left) / rect.width) * 100;
-    setPosition(Math.min(98, Math.max(2, pct)));
+    setPosition(Math.min(100, Math.max(0, pct)));
   }, []);
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if ((e.target as HTMLElement).closest("button")) return;
     e.stopPropagation();
     draggingRef.current = true;
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -62,12 +70,15 @@ export default function BeforeAfterSlider({
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if (e.key === "ArrowLeft") {
       e.preventDefault();
-      setPosition((p) => Math.max(2, p - 5));
+      setPosition((p) => Math.max(0, p - 5));
     } else if (e.key === "ArrowRight") {
       e.preventDefault();
-      setPosition((p) => Math.min(98, p + 5));
+      setPosition((p) => Math.min(100, p + 5));
     }
   };
+
+  const mode =
+    position >= 95 ? "before" : position <= 5 ? "after" : "compare";
 
   return (
     <div
@@ -108,23 +119,63 @@ export default function BeforeAfterSlider({
         />
       </div>
 
-      {/* Labels */}
-      <span className="pointer-events-none absolute top-3 left-3 z-20 rounded-lg bg-black/70 px-2.5 py-1 text-xs font-bold text-white backdrop-blur-sm">
-        {resolvedBefore}
-      </span>
-      <span className="pointer-events-none absolute top-3 right-3 z-20 rounded-lg bg-yellow-500 px-2.5 py-1 text-xs font-bold text-gray-950 shadow">
-        {resolvedAfter}
-      </span>
-
-      {/* Divider line & circular drag knob */}
-      <div
-        className="pointer-events-none absolute inset-y-0 z-20 w-0.5 bg-white shadow-[0_0_12px_rgba(0,0,0,0.6)]"
-        style={{ left: `${position}%` }}
-      >
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full border-2 border-white bg-yellow-500 text-gray-950 shadow-xl">
-          <ArrowLeftRight className="h-4 w-4" />
-        </div>
+      {/* Interactive 1-Click Before / Compare / After Toggle Pill */}
+      <div className="absolute top-3 left-1/2 -translate-x-1/2 z-30 flex items-center gap-0.5 rounded-full bg-black/75 p-0.5 backdrop-blur-md border border-white/15 shadow-lg">
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            setPosition(100);
+          }}
+          className={`rounded-full px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${
+            mode === "before"
+              ? "bg-white text-gray-950 shadow"
+              : "text-white/80 hover:text-white"
+          }`}
+        >
+          {resolvedBefore}
+        </button>
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            setPosition(50);
+          }}
+          className={`rounded-full px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${
+            mode === "compare"
+              ? "bg-yellow-500 text-gray-950 shadow"
+              : "text-white/80 hover:text-white"
+          }`}
+        >
+          {COMPARE_LABELS[locale]}
+        </button>
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            setPosition(0);
+          }}
+          className={`rounded-full px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${
+            mode === "after"
+              ? "bg-yellow-500 text-gray-950 shadow"
+              : "text-white/80 hover:text-white"
+          }`}
+        >
+          {resolvedAfter}
+        </button>
       </div>
+
+      {/* Divider line & circular drag knob (visible in split mode) */}
+      {mode === "compare" && (
+        <div
+          className="pointer-events-none absolute inset-y-0 z-20 w-0.5 bg-white shadow-[0_0_12px_rgba(0,0,0,0.6)]"
+          style={{ left: `${position}%` }}
+        >
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-yellow-500 text-gray-950 shadow-xl">
+            <ArrowLeftRight className="h-4 w-4" />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

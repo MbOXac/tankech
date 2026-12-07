@@ -5,42 +5,60 @@ import { useLanguage } from "@/components/LanguageProvider";
 import ScrollReveal from "./ScrollReveal";
 
 function AnimatedNumber({ target, suffix }: { target: number; suffix: string }) {
-  const [count, setCount] = useState(0);
+  // Start at `target` so SSR, bots, and initial paint never display 0+ / 0% / 0/7
+  const [count, setCount] = useState(target);
   const ref = useRef<HTMLSpanElement>(null);
   const started = useRef(false);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || typeof window === "undefined") return;
 
-    let timer: ReturnType<typeof setInterval> | null = null;
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReducedMotion || typeof IntersectionObserver === "undefined") {
+      return;
+    }
+
+    let frameId: number | null = null;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting && !started.current) {
           started.current = true;
           observer.unobserve(el);
-          const duration = 2000;
-          const step = target / (duration / 16);
-          let current = 0;
 
-          timer = setInterval(() => {
-            current += step;
-            if (current >= target) {
-              current = target;
-              if (timer) clearInterval(timer);
+          const startVal = Math.max(1, Math.round(target * 0.3));
+          const duration = 1100;
+          const startTime = performance.now();
+
+          const tick = (now: number) => {
+            const elapsed = now - startTime;
+            const progress = Math.min(1, elapsed / duration);
+            // Ease-out cubic
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const value = Math.round(startVal + (target - startVal) * eased);
+            setCount(progress >= 1 ? target : value);
+            if (progress < 1) {
+              frameId = requestAnimationFrame(tick);
             }
-            setCount(Math.floor(current));
-          }, 16);
+          };
+
+          frameId = requestAnimationFrame(tick);
         }
       },
-      { threshold: 0.5 }
+      { threshold: 0.15 }
     );
 
     observer.observe(el);
+
     return () => {
       observer.disconnect();
-      if (timer) clearInterval(timer);
+      if (frameId !== null) {
+        cancelAnimationFrame(frameId);
+      }
+      setCount(target);
     };
   }, [target]);
 

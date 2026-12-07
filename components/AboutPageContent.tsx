@@ -4,6 +4,8 @@ import Link from "next/link";
 import ScrollReveal from "@/components/ScrollReveal";
 import FallbackImage from "@/components/FallbackImage";
 import BrochureButton from "@/components/BrochureButton";
+import PresentationVideo from "@/components/PresentationVideo";
+import QualificationsSection from "@/components/QualificationsSection";
 import { useLanguage } from "@/components/LanguageProvider";
 import { whatsappLink } from "@/data/siteConfig";
 import {
@@ -44,6 +46,9 @@ export default function AboutPageContent() {
           </div>
         </div>
       </section>
+
+      {/* Presentation Video (1 min FR + AR Subtitles) */}
+      <PresentationVideo />
 
       {/* Story */}
       <section className="py-16 md:py-24 bg-white">
@@ -155,6 +160,9 @@ export default function AboutPageContent() {
           </div>
         </div>
       </section>
+
+      {/* BTP Qualifications & Classifications */}
+      <QualificationsSection id="qualifications" variant="full" theme="light" />
 
       {/* Certifications */}
       <section className="py-16 md:py-24 bg-gray-900 text-white">

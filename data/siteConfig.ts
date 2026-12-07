@@ -9,7 +9,7 @@ export const siteConfig = {
   phoneRaw: "+212664825383",
   whatsapp: "212664825383",
   whatsappMessage: "Bonjour TANKECH, je souhaite demander un devis.",
-  email: "said.elbaghdadi16@gmail.com",
+  email: "contact@tankech.tech",
   address: "Tanger, Maroc",
 
   // ---- Media ----
@@ -22,7 +22,7 @@ export const siteConfig = {
   linkedin: "https://linkedin.com/company/tankech",
 
   // ---- SEO / Open Graph ----
-  url: "https://tankech.ma",
+  url: "https://tankech.tech",
   ogImage: "/og-image.jpg",
 
   // ---- Emergency ----

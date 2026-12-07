@@ -24,22 +24,68 @@ function mapProjectGallery(raw: unknown): ProjectPhoto[] {
     .filter((item) => item.url.length > 0);
 }
 
+function findFallbackProject(
+  id: string,
+  title: string,
+  location: string,
+  categorySlug: string
+): Project | undefined {
+  const byId = projectsData.find((p) => p.id === id);
+  if (byId) return byId;
+
+  const normTitle = title.toLowerCase();
+  const normLoc = location.toLowerCase();
+  const byKeyword = projectsData.find((p) => {
+    const locToken = p.location.split(",").pop()?.trim().toLowerCase() ?? "";
+    return (
+      (locToken.length >= 4 &&
+        (normTitle.includes(locToken) || normLoc.includes(locToken))) ||
+      p.title.toLowerCase() === normTitle
+    );
+  });
+  if (byKeyword) return byKeyword;
+
+  return projectsData.find((p) => p.categorySlug === categorySlug);
+}
+
 function mapProjectDoc(id: string, data: Record<string, unknown>): Project {
+  const title = String(data.title ?? "");
+  const location = String(data.location ?? "");
+  const categorySlug = String(data.categorySlug ?? "");
+  const afterImage = String(data.afterImage ?? "/og-image.jpg");
   const gallery = mapProjectGallery(data.gallery);
+
+  const fallback = findFallbackProject(id, title, location, categorySlug);
+  const rawBefore = data.beforeImage ? String(data.beforeImage) : undefined;
+  const galleryBefore = gallery.find((g) => g.url !== afterImage)?.url;
+  const fallbackBefore =
+    fallback?.beforeImage && fallback.beforeImage !== afterImage
+      ? fallback.beforeImage
+      : undefined;
+
+  const rawMaterials = Array.isArray(data.materials)
+    ? data.materials
+        .map((m) => String(m ?? "").trim())
+        .filter((m) => m.length > 0)
+    : [];
+
   return {
     id,
-    title: String(data.title ?? ""),
+    title,
     category: String(data.category ?? ""),
-    categorySlug: String(data.categorySlug ?? ""),
-    location: String(data.location ?? ""),
+    categorySlug,
+    location,
     description: String(data.description ?? ""),
-    afterImage: String(data.afterImage ?? "/og-image.jpg"),
-    beforeImage: data.beforeImage ? String(data.beforeImage) : undefined,
+    afterImage,
+    beforeImage: rawBefore || galleryBefore || fallbackBefore,
     featured: Boolean(data.featured),
-    surface: data.surface ? String(data.surface) : undefined,
-    duration: data.duration ? String(data.duration) : undefined,
-    year: data.year ? String(data.year) : undefined,
-    gallery: gallery.length > 0 ? gallery : undefined,
+    surface: data.surface ? String(data.surface) : fallback?.surface,
+    duration: data.duration ? String(data.duration) : fallback?.duration,
+    year: data.year ? String(data.year) : fallback?.year,
+    materials:
+      rawMaterials.length > 0 ? rawMaterials : fallback?.materials,
+    gallery:
+      gallery.length > 0 ? gallery : fallback?.gallery,
   };
 }
 
@@ -99,7 +145,7 @@ export async function getPublicTestimonials(): Promise<Testimonial[]> {
 
     if (snap.empty) return testimonialsData;
 
-    return snap.docs.map((doc) => {
+    const dbItems: Testimonial[] = snap.docs.map((doc) => {
       const data = doc.data();
       return {
         id: doc.id,
@@ -111,6 +157,19 @@ export async function getPublicTestimonials(): Promise<Testimonial[]> {
         service: String(data.service ?? ""),
       };
     });
+
+    // Ensure at least 3 distinct reviews display so social proof never looks sparse
+    if (dbItems.length < 3) {
+      const existingNames = new Set(
+        dbItems.map((item) => item.name.trim().toLowerCase())
+      );
+      const extras = testimonialsData.filter(
+        (fallback) => !existingNames.has(fallback.name.trim().toLowerCase())
+      );
+      return [...dbItems, ...extras].slice(0, 6);
+    }
+
+    return dbItems;
   } catch {
     return testimonialsData;
   }
