@@ -46,6 +46,7 @@ interface ProjectFormState {
   surface: string;
   duration: string;
   year: string;
+  materialsText: string;
   description: string;
   afterImage: string;
   beforeImage: string;
@@ -86,6 +87,7 @@ export default function AdminShowcase({
     surface: "",
     duration: "",
     year: String(new Date().getFullYear()),
+    materialsText: "",
     description: "",
     afterImage: "/og-image.jpg",
     beforeImage: "",
@@ -167,6 +169,7 @@ export default function AdminShowcase({
         method: "POST",
         body: JSON.stringify({
           ...newProject,
+          materials: newProject.materialsText,
           category: cat?.title ?? "Rénovation",
           gallery: finalGallery,
         }),
@@ -191,6 +194,7 @@ export default function AdminShowcase({
       surface: p.surface ?? "",
       duration: p.duration ?? "",
       year: p.year ?? "",
+      materialsText: (p.materials ?? []).join(", "),
       description: p.description,
       afterImage: p.afterImage,
       beforeImage: p.beforeImage ?? "",
@@ -265,6 +269,7 @@ export default function AdminShowcase({
         method: "PATCH",
         body: JSON.stringify({
           ...editForm,
+          materials: editForm.materialsText,
           category: cat?.title ?? "Rénovation",
           gallery: finalGallery,
         }),
@@ -455,6 +460,16 @@ export default function AdminShowcase({
                 className="w-full rounded-lg border border-gray-200 px-2.5 py-2 text-xs focus:border-yellow-400 focus:outline-none"
               />
             </div>
+
+            <input
+              type="text"
+              placeholder="Matériaux clés (ex: Béton armé C30, Étanchéité SBS, Menuiserie Alu)"
+              value={newProject.materialsText}
+              onChange={(e) =>
+                setNewProject({ ...newProject, materialsText: e.target.value })
+              }
+              className="w-full rounded-lg border border-gray-200 px-3 py-2 text-xs focus:border-yellow-400 focus:outline-none"
+            />
 
             <ImageUploader
               label="Photo principale / Résultat final (Après) *"
@@ -836,6 +851,19 @@ export default function AdminShowcase({
                             className="w-full rounded-lg border border-gray-200 px-3 py-2 text-xs"
                           />
                         </div>
+
+                        <input
+                          type="text"
+                          placeholder="Matériaux clés séparés par virgules (ex: Béton armé C30, Étanchéité SBS)"
+                          value={editForm.materialsText}
+                          onChange={(e) =>
+                            setEditForm({
+                              ...editForm,
+                              materialsText: e.target.value,
+                            })
+                          }
+                          className="w-full rounded-lg border border-gray-200 px-3 py-2 text-xs"
+                        />
 
                         <textarea
                           rows={3}

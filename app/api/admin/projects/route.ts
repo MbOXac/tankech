@@ -4,6 +4,7 @@ import { getAdminDb, verifyAdminRequest } from "@/lib/firebaseAdmin";
 import { projectsData } from "@/data/projectsData";
 import {
   normalizeProjectGallery,
+  normalizeProjectMaterials,
   sanitizeProjectImageUrl,
   sanitizeSlug,
 } from "@/lib/projectSanitizers";
@@ -47,6 +48,7 @@ export async function GET(request: NextRequest) {
         surface: data.surface ? String(data.surface) : "",
         duration: data.duration ? String(data.duration) : "",
         year: data.year ? String(data.year) : "",
+        materials: normalizeProjectMaterials(data.materials),
         gallery: normalizeProjectGallery(data.gallery),
       };
     });
@@ -92,6 +94,7 @@ export async function POST(request: NextRequest) {
       surface?: string;
       duration?: string;
       year?: string;
+      materials?: unknown;
       gallery?: unknown;
     };
 
@@ -111,6 +114,7 @@ export async function POST(request: NextRequest) {
           surface: project.surface ?? "",
           duration: project.duration ?? "",
           year: project.year ?? "",
+          materials: normalizeProjectMaterials(project.materials),
           gallery: normalizeProjectGallery(project.gallery),
           createdAt: FieldValue.serverTimestamp(),
         });
@@ -135,6 +139,7 @@ export async function POST(request: NextRequest) {
     const surface = (body.surface ?? "").trim().slice(0, 60);
     const duration = (body.duration ?? "").trim().slice(0, 60);
     const year = (body.year ?? "").trim().slice(0, 20);
+    const materials = normalizeProjectMaterials(body.materials);
     const gallery = normalizeProjectGallery(body.gallery);
 
     if (!title || !category || !location) {
@@ -156,6 +161,7 @@ export async function POST(request: NextRequest) {
       surface,
       duration,
       year,
+      materials,
       gallery,
       createdAt: FieldValue.serverTimestamp(),
     });

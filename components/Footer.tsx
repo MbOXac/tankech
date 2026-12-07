@@ -83,7 +83,7 @@ export default function Footer() {
 
       {/* Main footer */}
       <div className="mx-auto max-w-7xl px-4 py-14">
-        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-5">
           {/* Company */}
           <div>
             <Link
@@ -140,11 +140,11 @@ export default function Footer() {
           </div>
 
           {/* Services */}
-          <div>
+          <div className="lg:col-span-2">
             <h5 className="text-sm font-bold uppercase tracking-wider text-white/80 mb-4">
               {t.footer.servicesHeading}
             </h5>
-            <ul className="space-y-2.5">
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5">
               {localizedServices.map((s) => (
                 <li key={s.slug}>
                   <Link

@@ -102,6 +102,7 @@ const SERVICE_OVERLAYS: Record<Exclude<Locale, "fr">, Record<string, ServiceOver
         "anti-humidite": { name: "علاج الرطوبة", description: "معالجة الجدران وصباغة مقاومة للرطوبة." },
         "papier-peint": { name: "ورق الجدران", description: "تركيب احترافي لورق الجدران والتكسيات." },
         vernis: { name: "طلاء وورنيش الخشب", description: "حماية وتلميع الأخشاب الداخلية والخارجية." },
+        "peinture-industrielle": { name: "الصباغة الصناعية (Q2)", description: "طلاءات واقية ضد التآكل وصباغة تقنية للمستودعات والمصانع." },
       },
     },
     bricolage: {
@@ -137,6 +138,80 @@ const SERVICE_OVERLAYS: Record<Exclude<Locale, "fr">, Record<string, ServiceOver
         "epoxy-quartze-antiderapant": { name: "إيبوكسي مانع للانزلاق", description: "مثالي للمطابخ المهنية والمنحدرات والمناطق الرطبة." },
         "epoxy-preparation-beton": { name: "تحضير وصقل الخرسانة", description: "صقل ميكانيكي ومعالجة الشقوق قبل التطبيق." },
         "epoxy-vernis-marquage": { name: "طبقة الحماية والتخطيط", description: "ورنيش بولي يوريثان مقاوم للأشعة والخدوش مع التخطيط." },
+      },
+    },
+    menuiserie: {
+      title: "النجارة والهياكل الخشبية والمعدنية",
+      badge: "الصنف 4 · القطاع L",
+      shortDescription:
+        "نجارة الخشب، الألمنيوم، الحدادة المعدنية، PVC والستائر الكهربائية حسب الطلب.",
+      longDescription:
+        "بصفتنا مصنفين في الصنف 4 (القطاع L)، ننجز جميع أشغال النجارة: الخشب، الألمنيوم العازل للحرارة، النجارة المعدنية، نوافذ PVC والستائر الكهربائية للمشاريع السكنية والمهنية والصفقات العمومية.",
+      services: {
+        "menuiserie-bois": { name: "نجارة الخشب (L1)", description: "أبواب داخلية، خزائن، باركيه وسلالم خشبية حسب الطلب." },
+        "volets-roulants": { name: "الستائر الكهربائية (L3)", description: "تصنيع وتركيب ومحركات الستائر الأوتوماتيكية ألمنيوم وPVC." },
+        "menuiserie-aluminium": { name: "نجارة الألمنيوم (L4)", description: "واجهات زجاجية ونوافذ مزدوجة الزجاج وعازلة للصوت." },
+        "menuiserie-metallique": { name: "النجارة المعدنية والحدادة (L5)", description: "بوابات، درابزين، شبكات حماية وهياكل معدنية." },
+        "menuiserie-pvc": { name: "نجارة PVC (L6)", description: "نوافذ وأبواب PVC عالية العزل الحراري والصوتي." },
+      },
+    },
+    "etancheite-isolation": {
+      title: "العزل المائي والعزل الحراري",
+      badge: "الصنف 3 · القطاع N",
+      shortDescription:
+        "عزل مائي متكامل للأسطح والشرفات والمسابح مع العزل الحراري عالي الأداء.",
+      longDescription:
+        "مصنفة في الصنف 3 (القطاع N)، تحمي TANKECH مبانيكم من تسربات المياه وتبديد الطاقة عبر أغشية العزل متعددة الطبقات والعزل الحراري للأسطح والواجهات.",
+      services: {
+        "etancheite-toitures": { name: "عزل الأسطح والشرفات (N1)", description: "تركيب أغشية العزل المائي متعددة الطبقات ومعالجة المنحدرات." },
+        "etancheite-salles-eau": { name: "عزل الحمامات والمسابح", description: "أنظمة عزل مائي سائل تحت الزليج للحمامات والمسابح." },
+        "isolation-thermique-toiture": { name: "العزل الحراري للأسطح (N3)", description: "ألواح العزل الحراري عالية الكثافة لتقليل استهلاك الطاقة." },
+        "isolation-facades": { name: "العزل الحراري للواجهات والجدران", description: "معالجة الجسور الحرارية والعزل الداخلي والخارجي." },
+        "diagnostic-infiltrations": { name: "معالجة التسربات والرطوبة", description: "تشخيص وإصلاح العزل المائي التالف وحماية شاملة." },
+      },
+    },
+    "platrerie-artisanat": {
+      title: "الجبس، الأسقف المستعارة والصناعة التقليدية",
+      badge: "الصنف 3 · القطاعان P و R",
+      shortDescription:
+        "فواصل الجبس، الأسقف المستعارة العصرية، الجبس المنقوش، الحدادة الفنية والزليج البلدي المغربي.",
+      longDescription:
+        "بفضل تصنيف الصنف 3 في القطاعين P و R، تجمع TANKECH بين الأسقف المستعارة الحديثة وإبداع المعلمين المغاربة في الجبس المنقوش، الخشب المنحوت، الحدادة التقليدية والزليج الفاسي الأصيل.",
+      services: {
+        "maconnerie-platre": { name: "البناء بالجبس والفواصل (P1)", description: "فواصل الجبس وتكسية الجدران والعزل الصوتي." },
+        "faux-plafonds": { name: "الأسقف المستعارة والإنارة (P2)", description: "أسقف جبس وBA13 عصرية مع تجاويف LED." },
+        "platre-sculpte-gebs": { name: "الجبس المغربي المنقوش (R1)", description: "أقواس وقبب وزخارف جبسية تقليدية منحوتة يدوياً." },
+        "menuiserie-bois-artisanale": { name: "نجارة الخشب التقليدية (R2)", description: "أسقف الزواق وأبواب خشب الأرز المنقوش." },
+        "ferronnerie-traditionnelle": { name: "الحدادة الفنية التقليدية (R3)", description: "شرفات وفوانيس وبوابات حديد مطروق تقليدي." },
+        "zellige-artisanal": { name: "الزليج البلدي المغربي (R4)", description: "تركيب تقليدي للزليج الفاسي للأفنية والنوافير والحمامات." },
+      },
+    },
+    "vrd-assainissement": {
+      title: "الماء الصالح للشرب والتطهير (VRD)",
+      badge: "الصنف 5 · القطاع C",
+      shortDescription:
+        "شبكات قنوات الماء الصالح للشرب تحت الضغط، شبكات التطهير، البالوعات وتصريف مياه الأمطار.",
+      longDescription:
+        "مؤهلة في القطاع C (الصنف 5)، تنفذ TANKECH أشغال الشبكات المتنوعة VRD: الحفر، تمديد قنوات الماء الصالح للشرب، شبكات الصرف الصحي والمنشآت الملحقة وفق المعايير التقنية.",
+      services: {
+        "conduites-pression": { name: "شبكات الماء تحت الضغط (C1)", description: "تمديد قنوات PEHD وPVC تحت الضغط مع اختبارات الإحكام." },
+        "ouvrages-annexes-eau": { name: "المنشآت الملحقة والربط (C1)", description: "غرف الصمامات والربط بالشبكة وإعادة تهيئة الطرق." },
+        "reseaux-assainissement": { name: "شبكات التطهير السائل (C3)", description: "قنوات الصرف الصحي ومياه الأمطار والربط العمومي." },
+        "regards-drainage": { name: "البالوعات وتصريف الأمطار (C3)", description: "بناء غرف التفتيش وقنوات التصريف المائي." },
+      },
+    },
+    "froid-cuisines-pro": {
+      title: "غرف التبريد والمطابخ الاحترافية",
+      badge: "الصنف 3 · القطاعان T و U",
+      shortDescription:
+        "العزل التبريدي، غرف التبريد الموجبة والسالبة، تجهيز المطابخ الاحترافية والمغاسل الصناعية.",
+      longDescription:
+        "مصنفة في الصنف 3 للقطاعين T و U، تواكب TANKECH الفنادق والمطاعم والأسواق الكبرى في إنجاز غرف التبريد المعزولة وتجهيز المطابخ المهنية والمغاسل وفق معايير السلامة والنظافة.",
+      services: {
+        "isolation-frigorifique": { name: "العزل التبريدي والألواح العازلة (T1)", description: "توريد وتركيب الألواح الحرارية وأبواب التبريد المحكمة." },
+        "chambres-froides": { name: "غرف التبريد الموجبة والسالبة (T1)", description: "تصميم وتجهيز غرف التبريد للمطاعم والصناعات الغذائية." },
+        "cuisines-professionnelles": { name: "تجهيز المطابخ الاحترافية (U1)", description: "تركيب تجهيزات الإينوكس وأنظمة التهوية وشبكات الغاز والماء." },
+        "buanderies-industrielles": { name: "المغاسل الصناعية والفندقية (U1)", description: "تجهيز متكامل لمغاسل الفنادق والمصحات والإقامات." },
       },
     },
   },
@@ -225,6 +300,7 @@ const SERVICE_OVERLAYS: Record<Exclude<Locale, "fr">, Record<string, ServiceOver
         "anti-humidite": { name: "Anti-Humidity Coating", description: "Damp treatment and waterproof wall paint." },
         "papier-peint": { name: "Wallpaper", description: "Precision wallpaper and wall covering installation." },
         vernis: { name: "Wood Varnish & Stain", description: "Interior and exterior wood protection." },
+        "peinture-industrielle": { name: "Industrial Painting (Q2)", description: "Anti-corrosion and heavy-duty technical coatings for warehouses and plants." },
       },
     },
     bricolage: {
@@ -260,6 +336,80 @@ const SERVICE_OVERLAYS: Record<Exclude<Locale, "fr">, Record<string, ServiceOver
         "epoxy-quartze-antiderapant": { name: "Anti-Slip Quartz Epoxy", description: "Safe textured floors for kitchens, ramps, and wet zones." },
         "epoxy-preparation-beton": { name: "Concrete Grinding & Prep", description: "Diamond grinding, crack repair, and priming." },
         "epoxy-vernis-marquage": { name: "Topcoat & Line Marking", description: "UV-resistant matte/gloss polyurethane sealer and striping." },
+      },
+    },
+    menuiserie: {
+      title: "Joinery, Aluminum & Metalwork",
+      badge: "Class 4 · Sector L",
+      shortDescription:
+        "Custom wood, aluminum, steel, and PVC joinery plus motorized roller shutters for villas and commercial buildings.",
+      longDescription:
+        "Classified Class 4 (Sector L), TANKECH fabricates and installs custom woodwork, thermal-break aluminum windows, steel fabrication, PVC frames, and roller shutters for residential, commercial, and public projects.",
+      services: {
+        "menuiserie-bois": { name: "Wood Joinery (L1)", description: "Custom interior doors, walk-in closets, stairs, and timber cladding." },
+        "volets-roulants": { name: "Roller Shutters (L3)", description: "Fabrication, installation, and motorization of aluminum and PVC shutters." },
+        "menuiserie-aluminium": { name: "Aluminum Joinery (L4)", description: "Sliding glass doors, double-glazed windows, facades, and verandas." },
+        "menuiserie-metallique": { name: "Metal & Steel Joinery (L5)", description: "Gates, railings, security grilles, light steel structures, and locksmithing." },
+        "menuiserie-pvc": { name: "PVC Joinery (L6)", description: "High thermal and acoustic insulation PVC windows and doors." },
+      },
+    },
+    "etancheite-isolation": {
+      title: "Waterproofing & Thermal Insulation",
+      badge: "Class 3 · Sector N",
+      shortDescription:
+        "Complete waterproofing for roofs, terraces, and pools alongside high-performance thermal insulation.",
+      longDescription:
+        "Classified Class 3 (Sector N), TANKECH protects your buildings from leaks and thermal loss using SBS bituminous membranes, liquid waterproofing, and roof/facade thermal insulation.",
+      services: {
+        "etancheite-toitures": { name: "Roof & Terrace Waterproofing (N1)", description: "Multilayer bituminous membranes, screed slopes, and flashing." },
+        "etancheite-salles-eau": { name: "Wet-Room & Pool Waterproofing", description: "Under-tile liquid waterproofing for bathrooms, hammams, and pools." },
+        "isolation-thermique-toiture": { name: "Roof Thermal Insulation (N3)", description: "High-density extruded polystyrene, polyurethane, and rock-wool panels." },
+        "isolation-facades": { name: "Wall & Facade Insulation", description: "Thermal bridge treatment and interior/exterior energy-saving insulation." },
+        "diagnostic-infiltrations": { name: "Leak Remediation & Refurbishment", description: "Moisture diagnostics and full replacement of failing waterproofing." },
+      },
+    },
+    "platrerie-artisanat": {
+      title: "Plastering, Ceilings & Moroccan Crafts",
+      badge: "Class 3 · Sectors P & R",
+      shortDescription:
+        "Gypsum partitions, acoustic suspended ceilings, carved gebs plaster, wrought iron, and authentic Moroccan Zellige.",
+      longDescription:
+        "Dual Class 3 accredited (Sectors P & R), TANKECH blends modern drywall/LED suspended ceilings with master Moroccan craftsmanship: hand-carved gebs plaster, artisanal cedar woodwork, wrought iron, and traditional Fez zellige.",
+      services: {
+        "maconnerie-platre": { name: "Plaster Masonry & Partitions (P1)", description: "Plaster walls, acoustic linings, architectural niches, and smooth skimming." },
+        "faux-plafonds": { name: "Suspended & Acoustic Ceilings (P2)", description: "Modern gypsum/BA13 ceilings, modular grids, and recessed LED coves." },
+        "platre-sculpte-gebs": { name: "Carved Traditional Plaster — Gebs (R1)", description: "Hand-carved arches, domes, cornices, and traditional Moroccan moldings." },
+        "menuiserie-bois-artisanale": { name: "Artisanal Woodwork (R2)", description: "Traditional carved cedar doors, mashrabiyas, and decorated ceilings." },
+        "ferronnerie-traditionnelle": { name: "Traditional Wrought Ironwork (R3)", description: "Bespoke forged iron balconies, lanterns, grilles, and heritage gates." },
+        "zellige-artisanal": { name: "Authentic Moroccan Zellige (R4)", description: "Traditional hand-cut zellige tiling for courtyards, fountains, and riads." },
+      },
+    },
+    "vrd-assainissement": {
+      title: "Water Networks & Sanitation (VRD)",
+      badge: "Class 5 · Sector C",
+      shortDescription:
+        "Pressurized potable water pipelines, utility connections, sewage networks, manholes, and stormwater drainage.",
+      longDescription:
+        "Accredited in Sector C (Class 5), TANKECH delivers site utility and civil infrastructure works: trenching, HDPE/PVC pressurized water networks, sewage collectors, inspection manholes, and stormwater drainage.",
+      services: {
+        "conduites-pression": { name: "Pressurized Water Pipelines (C1)", description: "HDPE/PVC pressure piping, valves, and hydrostatic pressure testing." },
+        "ouvrages-annexes-eau": { name: "Auxiliary Works & Connections (C1)", description: "Valve chambers, meter vaults, service tie-ins, and road reinstatement." },
+        "reseaux-assainissement": { name: "Sewage & Drainage Networks (C3)", description: "Wastewater and stormwater mains and municipal utility connections." },
+        "regards-drainage": { name: "Manholes & Stormwater Drainage (C3)", description: "Inspection chambers, catch basins, channels, and site drainage." },
+      },
+    },
+    "froid-cuisines-pro": {
+      title: "Cold Rooms & Commercial Kitchens",
+      badge: "Class 3 · Sectors T & U",
+      shortDescription:
+        "Refrigeration insulation, cold-storage rooms, commercial stainless-steel kitchens, and industrial laundries.",
+      longDescription:
+        "Classified Class 3 across Sectors T and U, TANKECH equips hotels, restaurants, supermarkets, and facilities with insulated positive/negative cold rooms, hygienic commercial kitchens, and turnkey laundries.",
+      services: {
+        "isolation-frigorifique": { name: "Cold-Room Insulation Panels (T1)", description: "Insulated polyurethane sandwich panels, cold-storage doors, and vapor seals." },
+        "chambres-froides": { name: "Positive & Negative Cold Rooms (T1)", description: "Turnkey refrigeration rooms for food processing, hospitality, and logistics." },
+        "cuisines-professionnelles": { name: "Commercial Kitchen Fit-Out (U1)", description: "Stainless-steel layouts, exhaust hoods, gas/water lines, and anti-slip floors." },
+        "buanderies-industrielles": { name: "Commercial & Hotel Laundries (U1)", description: "Complete laundry room installations for hotels, clinics, and residences." },
       },
     },
   },
@@ -348,6 +498,7 @@ const SERVICE_OVERLAYS: Record<Exclude<Locale, "fr">, Record<string, ServiceOver
         "anti-humidite": { name: "Tratamiento Antihumedad", description: "Saneamiento y pintura impermeabilizante." },
         "papier-peint": { name: "Papel Pintado", description: "Colocación profesional de revestimientos murales." },
         vernis: { name: "Barniz y Lasure", description: "Protección para madera interior y exterior." },
+        "peinture-industrielle": { name: "Pintura Industrial (Q2)", description: "Recubrimientos anticorrosivos y pinturas técnicas para naves y fábricas." },
       },
     },
     bricolage: {
@@ -383,6 +534,80 @@ const SERVICE_OVERLAYS: Record<Exclude<Locale, "fr">, Record<string, ServiceOver
         "epoxy-quartze-antiderapant": { name: "Epoxi Antideslizante", description: "Suelos seguros para cocinas, rampas y zonas húmedas." },
         "epoxy-preparation-beton": { name: "Preparación de Hormigón", description: "Diamantado mecánico, sellado de fisuras e imprimación." },
         "epoxy-vernis-marquage": { name: "Barniz Protector y Señalización", description: "Poliuretano anti-UV/anti-rayaduras y marcaje vial." },
+      },
+    },
+    menuiserie: {
+      title: "Carpintería, Aluminio y Metal",
+      badge: "Clase 4 · Sector L",
+      shortDescription:
+        "Carpintería de madera, aluminio, metálica, PVC y persianas enrollables a medida para viviendas y empresas.",
+      longDescription:
+        "Clasificada en Clase 4 (Sector L), TANKECH fabrica e instala carpintería de madera, aluminio con rotura de puente térmico, carpintería metálica, ventanas de PVC y persianas motorizadas.",
+      services: {
+        "menuiserie-bois": { name: "Carpintería de Madera (L1)", description: "Puertas interiores, vestidores, escaleras y revestimientos a medida." },
+        "volets-roulants": { name: "Persianas Enrollables (L3)", description: "Fabricación, instalación y motorización de persianas de aluminio y PVC." },
+        "menuiserie-aluminium": { name: "Carpintería de Aluminio (L4)", description: "Ventanales, doble acristalamiento, fachadas y cerramientos." },
+        "menuiserie-metallique": { name: "Carpintería Metálica (L5)", description: "Portones, barandillas, rejas de seguridad y estructuras ligeras." },
+        "menuiserie-pvc": { name: "Carpintería de PVC (L6)", description: "Ventanas y puertas de PVC de alto aislamiento térmico y acústico." },
+      },
+    },
+    "etancheite-isolation": {
+      title: "Impermeabilización y Aislamiento",
+      badge: "Clase 3 · Sector N",
+      shortDescription:
+        "Impermeabilización integral de cubiertas, terrazas y piscinas junto con aislamiento térmico avanzado.",
+      longDescription:
+        "Clasificada en Clase 3 (Sector N), TANKECH protege tus edificios contra filtraciones y pérdidas térmicas con láminas bituminosas SBS, resinas líquidas y aislamiento de cubiertas y fachadas.",
+      services: {
+        "etancheite-toitures": { name: "Impermeabilización de Cubiertas (N1)", description: "Láminas bituminosas multicapa, formación de pendientes y remates." },
+        "etancheite-salles-eau": { name: "Impermeabilización de Baños y Piscinas", description: "Sistemas líquidos bajo cerámica para zonas húmedas y piscinas." },
+        "isolation-thermique-toiture": { name: "Aislamiento Térmico de Techos (N3)", description: "Paneles de poliestireno extruido, poliuretano y lana de roca." },
+        "isolation-facades": { name: "Aislamiento Térmico de Fachadas", description: "Eliminación de puentes térmicos y eficiencia energética." },
+        "diagnostic-infiltrations": { name: "Reparación de Filtraciones", description: "Diagnóstico de humedades y renovación de impermeabilizaciones." },
+      },
+    },
+    "platrerie-artisanat": {
+      title: "Yesería, Falsos Techos y Artesanía",
+      badge: "Clase 3 · Sectores P y R",
+      shortDescription:
+        "Tabiquería de yeso, falsos techos acústicos, yeso tallado (gebs), forja artística y zellige marroquí.",
+      longDescription:
+        "Con doble clasificación Clase 3 (Sectores P y R), TANKECH combina falsos techos modernos con la maestría artesanal marroquí: yeso tallado a mano, carpintería tradicional, forja y zellige auténtico.",
+      services: {
+        "maconnerie-platre": { name: "Albañilería en Yeso y Tabiques (P1)", description: "Tabiques de yeso, trasdosados acústicos y acabados lisos." },
+        "faux-plafonds": { name: "Falsos Techos Modernos y Acústicos (P2)", description: "Techos de yeso, pladur BA13 y foseados con iluminación LED." },
+        "platre-sculpte-gebs": { name: "Yeso Tallado Tradicional — Gebs (R1)", description: "Arcos, cúpulas y molduras artesanales esculpidas a mano." },
+        "menuiserie-bois-artisanale": { name: "Carpintería Artesanal en Madera (R2)", description: "Puertas y techos tradicionales en madera de cedro tallada." },
+        "ferronnerie-traditionnelle": { name: "Forja Tradicional Artística (R3)", description: "Balcones, faroles, rejas y portones de hierro forjado a medida." },
+        "zellige-artisanal": { name: "Zellige Artesanal Marroquí (R4)", description: "Colocación tradicional de zellige de Fez para patios, fuentes y riads." },
+      },
+    },
+    "vrd-assainissement": {
+      title: "Agua Potable y Saneamiento (VRD)",
+      badge: "Clase 5 · Sector C",
+      shortDescription:
+        "Redes de agua potable a presión, conducciones, redes de saneamiento, arquetas y drenaje pluvial.",
+      longDescription:
+        "Acreditada en el Sector C (Clase 5), TANKECH ejecuta obras de urbanización y redes: zanjas, tuberías de agua a presión PEHD/PVC, colectores de saneamiento y drenaje pluvial.",
+      services: {
+        "conduites-pression": { name: "Redes de Agua a Presión (C1)", description: "Tuberías PEHD/PVC a presión, válvulas y pruebas hidráulicas." },
+        "ouvrages-annexes-eau": { name: "Obras Anexas y Acometidas (C1)", description: "Arquetas de válvulas, acometidas y reposición de pavimentos." },
+        "reseaux-assainissement": { name: "Redes de Saneamiento (C3)", description: "Colectores de aguas residuales y pluviales conectados a red." },
+        "regards-drainage": { name: "Pozos de Registro y Drenaje (C3)", description: "Construcción de arquetas, imbornales y drenaje de parcelas." },
+      },
+    },
+    "froid-cuisines-pro": {
+      title: "Cámaras Frías y Cocinas Profesionales",
+      badge: "Clase 3 · Sectores T y U",
+      shortDescription:
+        "Aislamiento frigorífico, cámaras de refrigeración/congelación, cocinas profesionales y lavanderías.",
+      longDescription:
+        "Clasificada en Clase 3 para los Sectores T y U, TANKECH equipa hoteles, restaurantes y comercios con cámaras frigoríficas aisladas, cocinas industriales en inox y lavanderías profesionales.",
+      services: {
+        "isolation-frigorifique": { name: "Aislamiento Frigorífico y Paneles (T1)", description: "Paneles sándwich isotérmicos, puertas frigoríficas y sellado hermético." },
+        "chambres-froides": { name: "Cámaras Frías Positivas y Negativas (T1)", description: "Instalación llave en mano para hostelería y logística alimentaria." },
+        "cuisines-professionnelles": { name: "Instalación de Cocinas Profesionales (U1)", description: "Equipamiento inox, campanas extractoras y redes de gas/agua." },
+        "buanderies-industrielles": { name: "Lavanderías Industriales (U1)", description: "Instalación integral de lavanderías para hoteles, clínicas y residencias." },
       },
     },
   },
@@ -436,6 +661,7 @@ const PROJECT_OVERLAYS: Record<
       category: string;
       location: string;
       duration?: string;
+      materials?: string[];
       description: string;
       galleryCaptions?: Record<string, { caption: string; date: string }>;
     }
@@ -447,6 +673,7 @@ const PROJECT_OVERLAYS: Record<
       category: "الأشغال الكبرى والبناء",
       location: "طنجة، مالاباطا",
       duration: "8 أشهر",
+      materials: ["خرسانة مسلحة C30", "عزل مائي SBS", "نجارة ألمنيوم"],
       description:
         "بناء كامل لفيلا عصرية بمساحة 350 م² مع مسبح، أساسات عميقة بالخرسانة المسلحة، عزل مائي متكامل وتشطيبات فاخرة مطلة على خليج طنجة.",
       galleryCaptions: {
@@ -461,6 +688,7 @@ const PROJECT_OVERLAYS: Record<
       category: "التجديد والتهيئة",
       location: "طنجة، وسط المدينة",
       duration: "6 أسابيع",
+      materials: ["زليج 120×60", "جبس BA13", "سباكة متعددة الطبقات"],
       description:
         "تجديد شامل لشقة بمساحة 120 م²: فتح الفضاء الداخلي، مطبخ عصري مفتوح، حمام إيطالي وتحديث كامل للكهرباء والأرضيات.",
       galleryCaptions: {
@@ -475,6 +703,7 @@ const PROJECT_OVERLAYS: Record<
       category: "الصباغة والتشطيبات",
       location: "طنجة، المدينة القديمة",
       duration: "3 أشهر",
+      materials: ["تدلاكت طبيعي", "زليج تقليدي", "خشب الأرز"],
       description:
         "ترميم أصيل لرياض تاريخي مع معالجة الرطوبة، التدلاكت المغربي، الزليج التقليدي وخشب الأرز.",
       galleryCaptions: {
@@ -488,6 +717,7 @@ const PROJECT_OVERLAYS: Record<
       category: "الكهرباء والمنزل الذكي",
       location: "طنجة، الكراب",
       duration: "5 أسابيع",
+      materials: ["لوحة ثلاثية الطور", "إنارة LED", "منزل ذكي"],
       description:
         "تحويل محل تجاري إلى مكاتب حديثة مع تمديدات كهربائية ثلاثية الطور، إنارة LED معمارية، تكييف ومنزل ذكي.",
       galleryCaptions: {
@@ -501,6 +731,7 @@ const PROJECT_OVERLAYS: Record<
       category: "الأشغال الكبرى والبناء",
       location: "طنجة، إيوندّي",
       duration: "7 أشهر",
+      materials: ["أسقف هوردي", "عزل السطح", "ألمنيوم حراري"],
       description:
         "بناء منزل عائلي R+2 بمساحة 250 م² مع سطح بانورامي وعزل مائي وتشطيبات متقنة.",
       galleryCaptions: {
@@ -514,6 +745,7 @@ const PROJECT_OVERLAYS: Record<
       category: "السباكة والتكييف",
       location: "طنجة، الشرف",
       duration: "4 أيام",
+      materials: ["أنابيب متعددة الطبقات", "موزعات نحاسية", "كشف حراري"],
       description:
         "تدخل سريع لتسرب مخفي مهم — كشف حراري بدون تكسير عشوائي واستبدال كامل للأنابيب وإعادة تهيئة الجدران.",
       galleryCaptions: {
@@ -528,6 +760,7 @@ const PROJECT_OVERLAYS: Record<
       category: "Structural Work",
       location: "Tangier, Malabata",
       duration: "8 months",
+      materials: ["C30 Reinforced Concrete", "SBS Waterproofing", "Aluminum Joinery"],
       description:
         "Full construction of a 350 m² contemporary villa with swimming pool, deep reinforced foundations, complete waterproofing, and high-end finishes overlooking Tangier Bay.",
       galleryCaptions: {
@@ -542,6 +775,7 @@ const PROJECT_OVERLAYS: Record<
       category: "Renovation",
       location: "Tangier, City Center",
       duration: "6 weeks",
+      materials: ["120×60 Porcelain Tile", "BA13 Drywall", "Multilayer Plumbing"],
       description:
         "Full renovation of a 120 m² apartment: bright open-plan living room, custom fitted kitchen, walk-in Italian bathroom, electrical upgrade, and new flooring.",
       galleryCaptions: {
@@ -556,6 +790,7 @@ const PROJECT_OVERLAYS: Record<
       category: "Painting & Finishes",
       location: "Tangier, Medina",
       duration: "3 months",
+      materials: ["Natural Tadelakt", "Artisanal Zellige", "Treated Cedar Wood"],
       description:
         "Authentic restoration of a historic riad featuring damp-proofing, traditional Moroccan tadelakt, handcrafted zellige, and cedar woodwork.",
       galleryCaptions: {
@@ -569,6 +804,7 @@ const PROJECT_OVERLAYS: Record<
       category: "Electrical",
       location: "Tangier, Guerrab",
       duration: "5 weeks",
+      materials: ["3-Phase Panel", "Architectural LED", "Smart Home"],
       description:
         "Conversion of a commercial unit into modern offices with three-phase power, architectural LED lighting, data cabling, HVAC, and smart automation.",
       galleryCaptions: {
@@ -582,6 +818,7 @@ const PROJECT_OVERLAYS: Record<
       category: "Structural Work",
       location: "Tangier, Iondi",
       duration: "7 months",
+      materials: ["Hollow-Core Slabs", "Roof Waterproofing", "Thermal Aluminum"],
       description:
         "Construction of a 250 m² three-story family home with panoramic rooftop terrace, multilayer waterproofing, modern facade, and crisp interior finishes.",
       galleryCaptions: {
@@ -595,6 +832,7 @@ const PROJECT_OVERLAYS: Record<
       category: "Plumbing",
       location: "Tangier, Charf",
       duration: "4 days",
+      materials: ["Multilayer Piping", "Brass Manifolds", "Thermal Leak Detection"],
       description:
         "Rapid response for a major concealed leak — non-invasive thermal detection, complete multilayer pipe replacement, and wall restoration.",
       galleryCaptions: {
@@ -609,6 +847,7 @@ const PROJECT_OVERLAYS: Record<
       category: "Obra Gruesa",
       location: "Tánger, Malabata",
       duration: "8 meses",
+      materials: ["Hormigón Armado C30", "Impermeabilización SBS", "Carpintería Aluminio"],
       description:
         "Construcción integral de una villa contemporánea de 350 m² con piscina, cimentación profunda en hormigón armado, impermeabilización completa y acabados de lujo frente a la bahía de Tánger.",
       galleryCaptions: {
@@ -623,6 +862,7 @@ const PROJECT_OVERLAYS: Record<
       category: "Reformas",
       location: "Tánger, Centro",
       duration: "6 semanas",
+      materials: ["Porcelánico 120×60", "Pladur BA13", "Fontanería Multicapa"],
       description:
         "Reforma integral de un apartamento de 120 m²: salón abierto y luminoso, cocina equipada moderna, baño italiano, electricidad nueva y pavimentos.",
       galleryCaptions: {
@@ -637,6 +877,7 @@ const PROJECT_OVERLAYS: Record<
       category: "Pintura y Acabados",
       location: "Tánger, Medina",
       duration: "3 meses",
+      materials: ["Tadelakt Natural", "Zellige Artesanal", "Madera de Cedro"],
       description:
         "Restauración auténtica de un riad histórico con tratamiento antihumedad, tadelakt artesanal, zellige tradicional y madera de cedro.",
       galleryCaptions: {
@@ -650,6 +891,7 @@ const PROJECT_OVERLAYS: Record<
       category: "Electricidad",
       location: "Tánger, Guerrab",
       duration: "5 semanas",
+      materials: ["Cuadro Trifásico", "Iluminación LED", "Domótica"],
       description:
         "Transformación de un local comercial en oficinas modernas con electricidad trifásica, iluminación LED arquitectónica, red de datos, clima y domótica.",
       galleryCaptions: {
@@ -663,6 +905,7 @@ const PROJECT_OVERLAYS: Record<
       category: "Obra Gruesa",
       location: "Tánger, Iondi",
       duration: "7 meses",
+      materials: ["Forjados Aligerados", "Impermeabilización Terraza", "Aluminio Térmico"],
       description:
         "Construcción de una vivienda familiar R+2 de 250 m² con terraza panorámica, impermeabilización multicapa y acabados interiores cuidados.",
       galleryCaptions: {
@@ -676,6 +919,7 @@ const PROJECT_OVERLAYS: Record<
       category: "Fontanería",
       location: "Tánger, Charf",
       duration: "4 días",
+      materials: ["Tubería Multicapa", "Colectores Latón", "Detección Térmica"],
       description:
         "Intervención rápida por fuga oculta importante — detección térmica sin obras innecesarias, cambio completo de tuberías multicapa y restauración.",
       galleryCaptions: {
@@ -862,6 +1106,7 @@ export function localizeProject(project: Project, locale: Locale): Project {
     category: overlay?.category ?? serviceOverlay?.title ?? project.category,
     location: overlay?.location ?? project.location,
     duration: overlay?.duration ?? project.duration,
+    materials: overlay?.materials ?? project.materials,
     description: overlay?.description ?? project.description,
     gallery: project.gallery?.map(localizeGalleryItem),
   };

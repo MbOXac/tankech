@@ -2,32 +2,11 @@ import crypto from "crypto";
 import { NextRequest, NextResponse } from "next/server";
 import type { Timestamp } from "firebase-admin/firestore";
 import { getAdminDb } from "@/lib/firebaseAdmin";
+import { checkRateLimit, clearRateLimit } from "@/lib/rateLimit";
 
-// Strict IP rate-limit to prevent brute-forcing 4-digit client PINs
+// Distributed Firestore-backed rate-limit to prevent brute-forcing client PINs across serverless instances
 const PIN_WINDOW_MS = 15 * 60 * 1000; // 15 minutes
 const PIN_MAX_ATTEMPTS = 8;
-const pinBuckets = new Map<string, number[]>();
-
-function isPinRateLimited(key: string): boolean {
-  const now = Date.now();
-  if (pinBuckets.size > 500) {
-    for (const [k, list] of pinBuckets.entries()) {
-      const fresh = list.filter((ts) => now - ts < PIN_WINDOW_MS);
-      if (fresh.length === 0) pinBuckets.delete(k);
-      else pinBuckets.set(k, fresh);
-    }
-  }
-  const list = (pinBuckets.get(key) ?? []).filter(
-    (ts) => now - ts < PIN_WINDOW_MS
-  );
-  if (list.length >= PIN_MAX_ATTEMPTS) {
-    pinBuckets.set(key, list);
-    return true;
-  }
-  list.push(now);
-  pinBuckets.set(key, list);
-  return false;
-}
 
 function safeEqual(a: string, b: string): boolean {
   const bufA = Buffer.from(a);
@@ -121,7 +100,8 @@ export async function POST(
     request.headers.get("x-real-ip") ||
     "unknown";
 
-  if (isPinRateLimited(`${ip}:${cleanCode}`)) {
+  const rateKey = `${ip}:${cleanCode}`;
+  if (await checkRateLimit("suivi_pin", rateKey, PIN_MAX_ATTEMPTS, PIN_WINDOW_MS)) {
     return NextResponse.json(
       {
         error:
@@ -177,6 +157,9 @@ export async function POST(
         { status: 401 }
       );
     }
+
+    // Clear failed-attempt counter once the valid PIN is entered
+    await clearRateLimit("suivi_pin", rateKey);
 
     // Return ONLY strictly public-safe client progress fields
     // (NEVER budget, spent, phone, workers, internal notes, or PIN)

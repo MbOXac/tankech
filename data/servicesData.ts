@@ -1,6 +1,7 @@
 // ============================================================
 // TANKECH — Services data
-// All 6 categories from services-tankech.md
+// Complete 12-category catalog aligned with TANKECH's official
+// BTP Qualification & Classification sectors (Classes 3, 4 & 5)
 // ============================================================
 
 export interface ServiceItem {
@@ -273,6 +274,12 @@ export const servicesData: ServiceCategory[] = [
         name: "Vernis & Lasure",
         description: "Vernis bois intérieur et extérieur.",
       },
+      {
+        id: "peinture-industrielle",
+        name: "Peinture Industrielle (Q2)",
+        description:
+          "Revêtements protecteurs anticorrosion et peintures techniques pour entrepôts et usines.",
+      },
     ],
   },
   {
@@ -335,7 +342,7 @@ export const servicesData: ServiceCategory[] = [
     badge: "Haute Résistance",
     badgeColor: "yellow",
     icon: "Layers",
-    coverImage: "/services/renovation.jpg", // Remplacez par "/services/epoxy.jpg" dès que vous ajoutez votre photo époxy
+    coverImage: "/services/epoxy.jpg",
     shortDescription:
       "Revêtements de sols en résine époxy — décoratif, métallisé, 3D, garages, parkings et sols industriels haute résistance.",
     longDescription:
@@ -382,6 +389,220 @@ export const servicesData: ServiceCategory[] = [
         name: "Vernis Protecteur & Marquage",
         description:
           "Vernis polyuréthane mat/brillant (anti-UV, anti-rayures) et marquage au sol.",
+      },
+    ],
+  },
+  {
+    slug: "menuiserie",
+    title: "Menuiserie & Charpente",
+    badge: "Classe 4 · Secteur L",
+    badgeColor: "blue",
+    icon: "DoorOpen",
+    coverImage: "/services/menuiserie.jpg",
+    shortDescription:
+      "Menuiserie bois, aluminium, métallique, PVC et volets roulants sur mesure pour villas, immeubles et locaux pro.",
+    longDescription:
+      "Qualifiée Classe 4 (Secteur L), notre équipe réalise la fabrication et la pose complète de menuiserie bois, aluminium à rupture de pont thermique, menuiserie métallique, fenêtres PVC et volets roulants motorisés pour projets résidentiels, commerciaux et marchés publics.",
+    services: [
+      {
+        id: "menuiserie-bois",
+        name: "Menuiserie Bois (L1)",
+        description:
+          "Portes intérieures, dressings, parquets, escaliers et habillages bois sur mesure.",
+      },
+      {
+        id: "volets-roulants",
+        name: "Volets Roulants (L3)",
+        description:
+          "Fabrication, pose et motorisation de volets roulants aluminium et PVC.",
+      },
+      {
+        id: "menuiserie-aluminium",
+        name: "Menuiserie Aluminium (L4)",
+        description:
+          "Baies vitrées, fenêtres double vitrage, façades vitrées et vérandas aluminium.",
+      },
+      {
+        id: "menuiserie-metallique",
+        name: "Menuiserie Métallique (L5)",
+        description:
+          "Portails, garde-corps, grilles de sécurité, charpentes légères et serrurerie.",
+      },
+      {
+        id: "menuiserie-pvc",
+        name: "Menuiserie PVC (L6)",
+        description:
+          "Fenêtres et portes-fenêtres PVC haute isolation thermique et acoustique.",
+      },
+    ],
+  },
+  {
+    slug: "etancheite-isolation",
+    title: "Étanchéité & Isolation",
+    badge: "Classe 3 · Secteur N",
+    badgeColor: "green",
+    icon: "ShieldCheck",
+    coverImage: "/services/etancheite-isolation.jpg",
+    shortDescription:
+      "Étanchéité complète des toitures, terrasses et bassins ainsi que l'isolation thermique haute performance.",
+    longDescription:
+      "Classée en Classe 3 (Secteur N), TANKECH protège durablement vos bâtiments contre les infiltrations d'eau et les déperditions énergétiques : membranes bitumineuses SBS, résines d'étanchéité liquide, isolation thermique de toitures et façades adaptées au climat méditerranéen de Tanger.",
+    services: [
+      {
+        id: "etancheite-toitures",
+        name: "Étanchéité Toitures & Terrasses (N1)",
+        description:
+          "Pose de membranes bitumineuses multicouches, forme de pente et relevés d'étanchéité.",
+      },
+      {
+        id: "etancheite-salles-eau",
+        name: "Étanchéité Salles d'Eau & Piscines",
+        description:
+          "Systèmes d'étanchéité liquide sous carrelage pour salles de bain, hammams et bassins.",
+      },
+      {
+        id: "isolation-thermique-toiture",
+        name: "Isolation Thermique Toitures (N3)",
+        description:
+          "Panneaux isolants polystyrène extrudé, polyuréthane et laine de roche haute densité.",
+      },
+      {
+        id: "isolation-facades",
+        name: "Isolation Thermique Façades & Murs",
+        description:
+          "Traitement des ponts thermiques et isolation intérieure/extérieure pour réduire la consommation d'énergie.",
+      },
+      {
+        id: "diagnostic-infiltrations",
+        name: "Réfection & Traitement Infiltrations",
+        description:
+          "Diagnostic humidité, reprise d'étanchéité défaillante et protection anti-infiltration.",
+      },
+    ],
+  },
+  {
+    slug: "platrerie-artisanat",
+    title: "Plâtrerie, Faux Plafonds & Artisanat",
+    badge: "Classe 3 · Secteurs P & R",
+    badgeColor: "purple",
+    icon: "Sparkles",
+    coverImage: "/services/platrerie-artisanat.jpg",
+    shortDescription:
+      "Cloisons en plâtre, faux plafonds acoustiques, gebs sculpté, ferronnerie d'art et zellige traditionnel marocain.",
+    longDescription:
+      "Doublement qualifiée en Classe 3 (Secteurs P & R), TANKECH réunit la précision des faux plafonds modernes et le savoir-faire des maâlems marocains : maçonnerie en plâtre, plafonds BA13/LED, plâtre sculpté (gebs), menuiserie artisanale, ferronnerie traditionnelle et pose de zellige authentique.",
+    services: [
+      {
+        id: "maconnerie-platre",
+        name: "Maçonnerie en Plâtre & Cloisons (P1)",
+        description:
+          "Cloisons en plâtre, doublages acoustiques, niches architecturales et finitions lissées.",
+      },
+      {
+        id: "faux-plafonds",
+        name: "Faux Plafonds Modernes & Acoustiques (P2)",
+        description:
+          "Faux plafonds en plâtre, BA13, dalles démontables et gorges lumineuses LED.",
+      },
+      {
+        id: "platre-sculpte-gebs",
+        name: "Plâtre Sculpté Traditionnel — Gebs (R1)",
+        description:
+          "Corniches, coupoles, arcs et moulures artisanales taillées à la main par nos maâlems.",
+      },
+      {
+        id: "menuiserie-bois-artisanale",
+        name: "Menuiserie Bois Artisanale (R2)",
+        description:
+          "Plafonds zouak, moucharabiehs et portes traditionnelles en cèdre sculpté.",
+      },
+      {
+        id: "ferronnerie-traditionnelle",
+        name: "Ferronnerie Traditionnelle d'Art (R3)",
+        description:
+          "Grilles, balcons, lanternes et portails en fer forgé artisanal sur mesure.",
+      },
+      {
+        id: "zellige-artisanal",
+        name: "Zellige Artisanal Marocain (R4)",
+        description:
+          "Pose traditionnelle de zellige de Fès pour patios, fontaines, hammams et riads.",
+      },
+    ],
+  },
+  {
+    slug: "vrd-assainissement",
+    title: "Eau Potable & Assainissement (VRD)",
+    badge: "Classe 5 · Secteur C",
+    badgeColor: "blue",
+    icon: "Waves",
+    coverImage: "/services/vrd-assainissement.jpg",
+    shortDescription:
+      "Réseaux d'eau potable sous pression, conduites, réseaux d'assainissement, regards et ouvrages annexes.",
+    longDescription:
+      "Qualifiée en Secteur C (Classe 5), TANKECH exécute vos travaux de voirie et réseaux divers (VRD) : tranchées, pose de conduites d'eau potable sous pression, branchements, collecteurs d'assainissement, regards de visite et drainage des eaux pluviales conformément aux cahiers des charges.",
+    services: [
+      {
+        id: "conduites-pression",
+        name: "Réseaux d'Eau Potable sous Pression (C1)",
+        description:
+          "Pose de conduites PEHD / PVC pression, vannes, ventouses et essais d'étanchéité.",
+      },
+      {
+        id: "ouvrages-annexes-eau",
+        name: "Ouvrages Annexes & Branchements (C1)",
+        description:
+          "Chambres de vannes, niches compteurs, raccordements et remise en état de voirie.",
+      },
+      {
+        id: "reseaux-assainissement",
+        name: "Réseaux d'Assainissement (C3)",
+        description:
+          "Collecteurs eaux usées et eaux pluviales, busages et raccordements au réseau public.",
+      },
+      {
+        id: "regards-drainage",
+        name: "Regards, Fosses & Drainage Pluvial (C3)",
+        description:
+          "Construction de regards de visite, boîtes de branchement, caniveaux et drainage de terrain.",
+      },
+    ],
+  },
+  {
+    slug: "froid-cuisines-pro",
+    title: "Chambres Froides & Cuisines Pro",
+    badge: "Classe 3 · Secteurs T & U",
+    badgeColor: "orange",
+    icon: "Snowflake",
+    coverImage: "/services/froid-cuisines-pro.jpg",
+    shortDescription:
+      "Isolation frigorifique, chambres froides positives/négatives, installation de cuisines professionnelles et buanderies.",
+    longDescription:
+      "Classée en Classe 3 sur les Secteurs T et U, TANKECH accompagne hôtels, restaurants, supermarchés, laboratoires et collectivités dans la réalisation complète de chambres froides isolées, cuisines professionnelles inox aux normes d'hygiène et buanderies industrielles clés en main.",
+    services: [
+      {
+        id: "isolation-frigorifique",
+        name: "Isolation Frigorifique & Panneaux Sandwich (T1)",
+        description:
+          "Fourniture et montage de panneaux isothermes polyuréthane, portes frigorifiques et joints étanches.",
+      },
+      {
+        id: "chambres-froides",
+        name: "Chambres Froides Positives & Négatives (T1)",
+        description:
+          "Conception et installation complète pour l'agroalimentaire, la restauration et la logistique.",
+      },
+      {
+        id: "cuisines-professionnelles",
+        name: "Installation de Cuisines Professionnelles (U1)",
+        description:
+          "Aménagement complet : équipements inox, hottes d'extraction, réseaux gaz/eau et sols antidérapants.",
+      },
+      {
+        id: "buanderies-industrielles",
+        name: "Buanderies Professionnelles & Collectivités (U1)",
+        description:
+          "Installation complète de buanderies pour hôtels, cliniques et résidences avec évacuation et ventilation.",
       },
     ],
   },

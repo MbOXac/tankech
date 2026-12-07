@@ -16,6 +16,11 @@ import {
   Paintbrush,
   Wrench,
   Layers,
+  DoorOpen,
+  ShieldCheck,
+  Sparkles,
+  Waves,
+  Snowflake,
   Search,
   Check,
   ArrowRight,
@@ -33,6 +38,11 @@ const iconMap: Record<string, React.ElementType> = {
   Paintbrush,
   Wrench,
   Layers,
+  DoorOpen,
+  ShieldCheck,
+  Sparkles,
+  Waves,
+  Snowflake,
 };
 
 const badgeIconMap: Record<string, React.ElementType> = {

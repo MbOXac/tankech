@@ -59,9 +59,17 @@ export default async function ServiceDetailPage({
   const relatedProjects = allProjects.filter(
     (p) => p.categorySlug === service.slug
   );
-  const relatedTestimonials = allTestimonials.filter(
-    (t) => t.service.toLowerCase() === service.title.toLowerCase()
-  );
+  const serviceTitleNorm = service.title.trim().toLowerCase();
+  const serviceSlugNorm = service.slug.trim().toLowerCase();
+  const relatedTestimonials = allTestimonials.filter((t) => {
+    const revNorm = t.service.trim().toLowerCase();
+    return (
+      revNorm === serviceTitleNorm ||
+      revNorm.includes(serviceTitleNorm) ||
+      serviceTitleNorm.includes(revNorm) ||
+      revNorm.includes(serviceSlugNorm)
+    );
+  });
 
   return (
     <ServiceDetailContent

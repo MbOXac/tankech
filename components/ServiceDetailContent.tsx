@@ -25,6 +25,11 @@ import {
   Paintbrush,
   Wrench,
   Layers,
+  DoorOpen,
+  ShieldCheck,
+  Sparkles,
+  Waves,
+  Snowflake,
   CheckCircle2,
   Phone,
   MessageCircle,
@@ -44,6 +49,11 @@ const iconMap: Record<string, React.ElementType> = {
   Paintbrush,
   Wrench,
   Layers,
+  DoorOpen,
+  ShieldCheck,
+  Sparkles,
+  Waves,
+  Snowflake,
 };
 
 interface Props {

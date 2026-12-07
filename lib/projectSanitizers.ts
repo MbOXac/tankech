@@ -59,3 +59,27 @@ export function normalizeProjectGallery(raw: unknown): ProjectPhoto[] {
 
   return result;
 }
+
+export function normalizeProjectMaterials(raw: unknown): string[] {
+  const items = Array.isArray(raw)
+    ? raw
+    : typeof raw === "string"
+      ? raw.split(",")
+      : [];
+
+  const seen = new Set<string>();
+  const result: string[] = [];
+
+  for (const entry of items) {
+    if (result.length >= 15) break;
+    if (typeof entry !== "string") continue;
+    const clean = entry.trim().slice(0, 60);
+    if (!clean) continue;
+    const key = clean.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    result.push(clean);
+  }
+
+  return result;
+}

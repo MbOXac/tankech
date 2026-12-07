@@ -47,6 +47,7 @@ rules_version = '2';
 //      - surface:      string (optional, 0..60 chars)
 //      - duration:     string (optional, 0..60 chars)
 //      - year:         string (optional, 0..20 chars)
+//      - materials:    list<string> (optional, <= 15 items, each 1..60 chars)
 //      - gallery:      list<map> (optional, <= 30 items, each {id: string(1..80),
 //                      url: validImageUrl, caption: string(0..200),
 //                      stage: string(0..60), date: string(0..30)})
@@ -398,6 +399,25 @@ service cloud.firestore {
         isValidProjectPhotoChunk10(list, 20);
     }
 
+    // Deep array inspection for projects.materials (optional, max 15 non-empty strings, each 1..60 chars)
+    function isValidMaterialItem(list, idx) {
+      return idx >= list.size() ||
+        (list[idx] is string && list[idx].size() >= 1 && list[idx].size() <= 60);
+    }
+
+    function isValidMaterialsList(list) {
+      return list is list &&
+        list.size() <= 15 &&
+        isValidMaterialItem(list, 0) && isValidMaterialItem(list, 1) &&
+        isValidMaterialItem(list, 2) && isValidMaterialItem(list, 3) &&
+        isValidMaterialItem(list, 4) && isValidMaterialItem(list, 5) &&
+        isValidMaterialItem(list, 6) && isValidMaterialItem(list, 7) &&
+        isValidMaterialItem(list, 8) && isValidMaterialItem(list, 9) &&
+        isValidMaterialItem(list, 10) && isValidMaterialItem(list, 11) &&
+        isValidMaterialItem(list, 12) && isValidMaterialItem(list, 13) &&
+        isValidMaterialItem(list, 14);
+    }
+
     // Deep array inspection for services.services (max 30 sub-service maps: {id, name, description})
     function isValidSubServiceItem(list, idx) {
       return idx >= list.size() || (
@@ -468,7 +488,7 @@ service cloud.firestore {
       let allowedFields = [
         'title', 'category', 'categorySlug', 'location',
         'description', 'afterImage', 'beforeImage', 'featured',
-        'surface', 'duration', 'year', 'gallery', 'createdAt'
+        'surface', 'duration', 'year', 'materials', 'gallery', 'createdAt'
       ];
       return hasRequiredFields(requiredFields) &&
         hasOnlyAllowedFields(allowedFields) &&
@@ -483,6 +503,7 @@ service cloud.firestore {
         (!('surface' in data) || isValidString(data.surface, 0, 60)) &&
         (!('duration' in data) || isValidString(data.duration, 0, 60)) &&
         (!('year' in data) || isValidString(data.year, 0, 20)) &&
+        (!('materials' in data) || isValidMaterialsList(data.materials)) &&
         (!('gallery' in data) || isValidProjectPhotoList(data.gallery)) &&
         data.createdAt is timestamp;
     }

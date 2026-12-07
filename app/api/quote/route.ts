@@ -2,35 +2,11 @@ import { NextRequest, NextResponse } from "next/server";
 import { FieldValue } from "firebase-admin/firestore";
 import { getAdminDb } from "@/lib/firebaseAdmin";
 import { sendQuoteEmail } from "@/lib/mailer";
+import { checkRateLimit } from "@/lib/rateLimit";
 import type { QuotePayload } from "@/lib/types";
 
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
 const RATE_LIMIT_MAX = 6;
-const rateBuckets = new Map<string, number[]>();
-
-function isRateLimited(ip: string): boolean {
-  const now = Date.now();
-  if (rateBuckets.size > 500) {
-    for (const [key, list] of rateBuckets.entries()) {
-      const fresh = list.filter((ts) => now - ts < RATE_LIMIT_WINDOW_MS);
-      if (fresh.length === 0) {
-        rateBuckets.delete(key);
-      } else {
-        rateBuckets.set(key, fresh);
-      }
-    }
-  }
-  const timestamps = (rateBuckets.get(ip) ?? []).filter(
-    (ts) => now - ts < RATE_LIMIT_WINDOW_MS
-  );
-  if (timestamps.length >= RATE_LIMIT_MAX) {
-    rateBuckets.set(ip, timestamps);
-    return true;
-  }
-  timestamps.push(now);
-  rateBuckets.set(ip, timestamps);
-  return false;
-}
 
 function cleanString(value: unknown, maxLen: number): string {
   if (typeof value !== "string") return "";
@@ -44,7 +20,7 @@ export async function POST(request: NextRequest) {
       request.headers.get("x-real-ip") ||
       "unknown";
 
-    if (isRateLimited(ip)) {
+    if (await checkRateLimit("quote", ip, RATE_LIMIT_MAX, RATE_LIMIT_WINDOW_MS)) {
       return NextResponse.json(
         {
           ok: false,

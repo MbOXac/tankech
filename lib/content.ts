@@ -192,7 +192,7 @@ export async function getPublicServices(): Promise<ServiceCategory[]> {
     const snap = await db.collection("services").orderBy("order", "asc").get();
     if (snap.empty) return servicesData;
 
-    return snap.docs.map((doc) => {
+    const dbServices: ServiceCategory[] = snap.docs.map((doc) => {
       const data = doc.data();
       const rawColor = String(data.badgeColor ?? "blue");
       const badgeColor = (
@@ -213,19 +213,34 @@ export async function getPublicServices(): Promise<ServiceCategory[]> {
             .filter((item) => item.name.length > 0)
         : [];
 
+      const slug = String(data.slug || doc.id);
+      const rawCover = String(data.coverImage ?? "/og-image.jpg");
+      const coverImage =
+        slug === "epoxy" && rawCover === "/services/renovation.jpg"
+          ? "/services/epoxy.jpg"
+          : rawCover;
+
       return {
-        slug: String(data.slug || doc.id),
+        slug,
         title: String(data.title ?? ""),
         badge: String(data.badge ?? ""),
         badgeColor,
         icon: String(data.icon ?? "Building2"),
-        coverImage: String(data.coverImage ?? "/og-image.jpg"),
+        coverImage,
         shortDescription: String(data.shortDescription ?? ""),
         longDescription: String(data.longDescription ?? ""),
         emergency: Boolean(data.emergency),
         services: subServices,
       };
     });
+
+    // Include newly added certified BTP sectors from code defaults if not yet seeded in Firestore
+    const existingSlugs = new Set(dbServices.map((s) => s.slug));
+    const missingDefaults = servicesData.filter(
+      (def) => !existingSlugs.has(def.slug)
+    );
+
+    return [...dbServices, ...missingDefaults];
   } catch {
     return servicesData;
   }

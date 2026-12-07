@@ -48,7 +48,7 @@ export const testimonialsData: Testimonial[] = [
     location: "Zone Franche, Tanger",
     text: "Application d'un sol en résine époxy haute résistance dans notre showroom et entrepôt de 400 m². Chantier livré dans les temps avec un rendu brillant, antidérapant et facile à entretenir.",
     rating: 5,
-    service: "Résine Époxy & Sols",
+    service: "Résine Époxy",
   },
   {
     id: "t5",

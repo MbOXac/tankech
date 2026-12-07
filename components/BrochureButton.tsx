@@ -2,6 +2,12 @@
 
 import { siteConfig } from "@/data/siteConfig";
 import { servicesData } from "@/data/servicesData";
+import {
+  QUALIFICATIONS_COPY,
+  QUALIFICATIONS_SECTORS,
+  TOTAL_QUALIFICATIONS,
+  TOTAL_SECTORS,
+} from "@/data/qualificationsData";
 import { useLanguage } from "@/components/LanguageProvider";
 import { localizeServices } from "@/lib/i18nContent";
 import { FileDown } from "lucide-react";
@@ -52,6 +58,12 @@ export default function BrochureButton({
       )
       .join("");
 
+    const qualCopy = QUALIFICATIONS_COPY[locale];
+    const qualPillsHtml = QUALIFICATIONS_SECTORS.map(
+      (q) =>
+        `<span class="qual-pill"><strong>${escapeHtml(q.sector)}</strong> · ${escapeHtml(qualCopy.classPrefix)} ${q.classe}</span>`
+    ).join("");
+
     const html = `<!DOCTYPE html>
 <html lang="${locale}" dir="${dir}">
 <head>
@@ -83,6 +95,13 @@ export default function BrochureButton({
     .srv-card p { margin: 4px 0 6px; font-size: 10.5px; color: #4b5563; }
     .tags { display: flex; flex-wrap: wrap; gap: 4px; }
     .tags em { font-style: normal; font-size: 9px; background: #fff; border: 1px solid #e5e7eb; border-radius: 6px; padding: 2px 6px; color: #374151; }
+    .qual-box { margin: 14px 0; border: 1px solid #fcd34d; background: #fffbeb; border-radius: 10px; padding: 11px 14px; page-break-inside: avoid; }
+    .qual-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+    .qual-head strong { font-size: 12px; color: #0B1F44; }
+    .qual-head span { font-size: 9.5px; font-weight: 700; color: #92400e; }
+    .qual-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+    .qual-pill { font-size: 9.5px; background: #fff; border: 1px solid #fde68a; border-radius: 6px; padding: 2px 7px; color: #1f2937; }
+    .qual-pill strong { color: #0B1F44; }
     .footer-bar { margin-top: 16px; background: #0B1F44; color: #fff; border-radius: 12px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; font-size: 11px; }
     .footer-bar b { color: #facc15; }
   </style>
@@ -109,6 +128,14 @@ export default function BrochureButton({
   </div>
 
   <div class="stats">${statsHtml}</div>
+
+  <div class="qual-box">
+    <div class="qual-head">
+      <strong>${escapeHtml(qualCopy.badge)} — ${escapeHtml(qualCopy.ministryLabel)}</strong>
+      <span>${TOTAL_SECTORS} ${escapeHtml(qualCopy.statSectors)} · ${TOTAL_QUALIFICATIONS} ${escapeHtml(qualCopy.statQualifications)} · ${escapeHtml(qualCopy.statValidityValue)}</span>
+    </div>
+    <div class="qual-pills">${qualPillsHtml}</div>
+  </div>
 
   <h2>${escapeHtml(t.servicesGrid.badge)} (${localizedServices.length})</h2>
   <div class="grid">${servicesHtml}</div>

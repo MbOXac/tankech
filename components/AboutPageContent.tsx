@@ -57,7 +57,7 @@ export default function AboutPageContent() {
             <div className="grid gap-12 lg:grid-cols-2 items-center">
               <div className="relative isolate h-72 md:h-96 rounded-2xl overflow-hidden bg-gradient-to-br from-gray-800 to-yellow-900/60 shadow-lg">
                 <FallbackImage
-                  src="/og-image.jpg"
+                  src="/about-team.jpg"
                   alt={`TANKECH — ${t.about.storyTitle}`}
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"

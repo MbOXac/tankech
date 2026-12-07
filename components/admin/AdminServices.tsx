@@ -29,6 +29,11 @@ const ICON_OPTIONS = [
   { value: "Paintbrush", label: "Pinceau (Peinture)" },
   { value: "Wrench", label: "Clé (Bricolage / Maintenance)" },
   { value: "Layers", label: "Couches (Résine Époxy)" },
+  { value: "DoorOpen", label: "Porte (Menuiserie & Charpente)" },
+  { value: "ShieldCheck", label: "Bouclier (Étanchéité & Isolation)" },
+  { value: "Sparkles", label: "Étoiles (Plâtrerie & Artisanat)" },
+  { value: "Waves", label: "Vagues (Eau & Assainissement VRD)" },
+  { value: "Snowflake", label: "Flocon (Chambres Froides & Cuisines Pro)" },
 ];
 
 const BADGE_COLORS: { value: ServiceCategory["badgeColor"]; label: string }[] =

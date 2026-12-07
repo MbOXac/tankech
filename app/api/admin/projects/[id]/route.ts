@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getAdminDb, verifyAdminRequest } from "@/lib/firebaseAdmin";
 import {
   normalizeProjectGallery,
+  normalizeProjectMaterials,
   sanitizeProjectImageUrl,
   sanitizeSlug,
 } from "@/lib/projectSanitizers";
@@ -42,6 +43,7 @@ export async function PATCH(
       surface?: string;
       duration?: string;
       year?: string;
+      materials?: unknown;
       gallery?: unknown;
     };
 
@@ -107,6 +109,10 @@ export async function PATCH(
 
     if (typeof body.year === "string") {
       updates.year = body.year.trim().slice(0, 20);
+    }
+
+    if (body.materials !== undefined) {
+      updates.materials = normalizeProjectMaterials(body.materials);
     }
 
     if (body.gallery !== undefined) {
